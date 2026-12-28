@@ -82,7 +82,7 @@ const CLOSE_NEW = {
 
 // Seeded only where the field is currently unset.
 const GLOBAL_SEEDS = {
-  generalEmail: "externalaffairs@empower.org.ki",
+  generalEmail: "external-affairs@empower.org.ki",
   partnershipEmail: "partnership@empower.org.ki",
   phone: "+686 7300 5227",
   footerAddress: "Te Kimatore CS Compound\nBikenibeu, South Tarawa",

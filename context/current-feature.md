@@ -1,15 +1,81 @@
 # Current Feature
 
-**Feature:** Contact form emails go to externalaffairs@empower.org.ki
+**Feature:** Partner with us page (2027 campaign brief, section 3)
+
+## Status
+- 📝 Planned 2026-12-28, awaiting approval. No code changed. Branch when approved: `feature/partner-with-us`. Needed live by 2027-01-11.
+- Stays on its branch and Vercel preview until the final text, numbers and photos are in. Nothing links to it before then.
+
+## Goal
+- One page at `/partner-with-us` that tells a donor or regional partner who we are, proves we deliver, and gives a clear next step. The ads point here instead of `/about`.
+- Loads in under 3 seconds on a phone, and matches the site's existing look.
+
+## Approach
+- **Prerendered page.** On-request pages here have taken about 3.6 s on a cold start, too slow for ad traffic. The form therefore submits from the browser through an Astro Action. Without JavaScript, visitors see the email address instead.
+- **Reuse before building.** Impact figures, partner strip and the three "ways to partner" cards read the homepage's Strapi content, so one edit updates both pages.
+- **New copy lives in code for launch,** like the policy pages. Making it editable in Strapi can follow; it would add a content type and another backend deploy.
+
+## Sections
+| # | Section | Source | Needs from Kanaan |
+| --- | --- | --- | --- |
+| 1 | Hero: "Partner with Empower Kiribati", one line, photo, button to the form | New; homepage hero style | Photo |
+| 2 | Who we are: three lines and registration details | New; the brief gives the content | Approve text |
+| 3 | Impact: four figures with an "as of" month | Homepage impact entry | Confirmed numbers and month |
+| 4 | Results: two or three programme cards | Programme entries: photo, link, funder if they agreed to be named | Which programmes; one sentence and one number each |
+| 5 | Partner strip | `PartnerMarqueeBlock`, unchanged | Nothing |
+| 6 | Ways to partner: three cards | Homepage `blocks.close` cards | Nothing |
+| 7 | Accountability: safeguarding, privacy, how funds are reported | Existing links plus one new line | The reporting line |
+| 8 | Enquiry form | New | Nothing |
+| 9 | Follow our work: LinkedIn and Facebook buttons | Links from Strapi Global | Nothing |
+
+## Steps
+1. **Backend fields** (`web-form` schema and generated types)
+   - Add optional `organisation`, `country`, `enquiry_type` (Funding / Delivery partnership / Community request / Other). Existing entries and the contact form are unaffected.
+   - Ship this first, on its own: Strapi rejects fields it does not know, so the form fails if the page goes live before the backend deploy (about 15 minutes).
+2. **Form action** (`src/actions/index.ts`)
+   - New `submitEnquiry` beside `submitContact`; both share the save and email code. Emails go to external-affairs@empower.org.ki with the enquiry type in the subject. Same hidden spam field.
+3. **Shared content** (`src/lib/homepage.ts`)
+   - Small fetch for the homepage's impact, close and partner-strip entries, with the current defaults as fallback.
+4. **Page and sections** (`src/pages/partner-with-us.astro`, `src/components/partner/`)
+   - Build the sections above. The form shows field errors and a success message in place, blocks double submits, and carries the privacy notice.
+   - Missing content shows as `[CONFIRM]` on the preview.
+5. **Share preview** (`src/pages/og/[...slug].png.ts`)
+   - Add this page to the generated share images. A supplied 1200 x 630 image can replace it later.
+6. **Links, at launch** (Strapi admin, no code)
+   - Homepage hero second button: `/contact` → `/partner-with-us`.
+   - Header button: "Contact" → "Partner with us"; Contact moves into the menu.
+   - Partners page button → `/partner-with-us`.
+
+## Decisions needed
+1. **Header button:** replace the lime "Contact" button with "Partner with us" and move Contact into the menu? Planned as yes; two buttons would crowd the header on smaller screens.
+2. **Partner figure:** the homepage says "3 funding partners", but Strapi lists more funders than that. Which number is right?
+3. **Results cards:** suggested are Empowering Community Leadership (funder: New Zealand High Commission) and the American Space Program, whose entry already records 714 participants and 24 workshops but has no partner linked. Confirm the choice, the numbers and who may be named.
+
+## Checks before merge
+- `pnpm check`, `pnpm build`, backend type check.
+- Form tested with stand-ins for Strapi and Resend, **with all other network calls blocked**: valid, invalid, spam field, Strapi down, double click.
+- Browser at 1440 and 390: layout, keyboard use, cookie banner, ad link tags kept.
+- Load time on a throttled mobile connection against the Vercel preview: under 3 seconds.
+- After the backend deploy and launch: one real enquiry by the user, confirmed in the inbox and in Strapi.
+
+## Not included
+- Meta Pixel events (`partner_page` view, Lead, Follow clicks). The form's success point and the Follow links are where they will attach once the Pixel ID exists.
+- Organisation and enquiry type on the general contact form (January list). Step 1 prepares the fields.
+- Share images for other pages (brief, section 4).
+
+---
+
+**Previous:** Contact form emails go to external-affairs@empower.org.ki
 
 ## Status
 - 🚀 Merged ff to `main` and pushed 2026-12-28 (branch `fix/contact-form-email`); **sending waits on the Resend setup below**. `astro check` clean (pre-existing Search error only); build passes; sending tested with stand-ins for Strapi and Resend (sent, key missing, Resend refusing, Strapi down, invalid input).
-- **Emails start only after setup (user):** verify empower.org.ki in Resend (DNS is on Vercel; no Resend records on 2026-12-28), add `EMAIL_API_KEY` to the Vercel project for Production, redeploy, send a test message.
+- **Emails start only after setup (user):** empower.org.ki is verified in Resend (2026-12-28, DNS records confirmed). `EMAIL_API_KEY` added and redeployed. Still to do: a real test message.
+- **Address corrected 2026-12-28** (branch `fix/external-affairs-email`): the right mailbox is `external-affairs@`, with a hyphen. Strapi Global `generalEmail` holds the old spelling and overrides the code in the footer and privacy policy; it must be changed in the admin (user).
 - **Clean-up (user):** delete the "Test Person" entry (t@example.com) in Strapi → Web Form. A test run posted it to production by mistake.
 - Files: `frontend/src/actions/index.ts`, `frontend/.env.example`, this doc.
 
 ## What it is
-- Sender was Resend's test address and the recipient a personal Gmail. Now from `website@empower.org.ki` to `externalaffairs@empower.org.ki`; replies go to the visitor.
+- Sender was Resend's test address and the recipient a personal Gmail. Now from `website@empower.org.ki` to `external-affairs@empower.org.ki`; replies go to the visitor.
 - A missing key is now logged instead of skipped silently. The visitor still sees success, since the message is saved in Strapi.
 - **Gotcha:** `STRAPI_URL` is fixed into the build (`access: 'public'`), so setting it at runtime does nothing. Tests of a production build must block network calls to Strapi.
 

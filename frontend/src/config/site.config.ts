@@ -60,7 +60,7 @@ const siteConfig: SiteConfig = {
       : 'https://empower.org.ki',
   ogImage: '/og-default.png',
   author: 'Empower Kiribati',
-  email: 'externalaffairs@empower.org.ki',
+  email: 'external-affairs@empower.org.ki',
   phone: '+686 7300 5227',
   address: {
     street: 'Te Kimatore CS Compound',
