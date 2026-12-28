@@ -43,9 +43,19 @@
 </noscript>
 
 <script>
+  // init runs twice on a first visit; each element is only set up once.
+  const seen = new WeakSet<HTMLElement>();
+  const unseen = (selector: string) =>
+    [...document.querySelectorAll<HTMLElement>(selector)].filter((el) => {
+      if (seen.has(el)) return false;
+      seen.add(el);
+      return true;
+    });
+
   const init = () => {
-    const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]');
-    if (!reveals.length) return;
+    const reveals = unseen('[data-reveal]');
+    const countups = unseen('[data-countup]:not([data-reveal])');
+    if (!reveals.length && !countups.length) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -120,12 +130,16 @@
 
     reveals.forEach((el) => observer.observe(el));
 
-    document.querySelectorAll<HTMLElement>('[data-countup]:not([data-reveal])').forEach((el) => {
+    countups.forEach((el) => {
       observer.observe(el);
       el.classList.add('is-visible');
     });
   };
 
+  // On a first visit astro:page-load waits for every image on the page, which
+  // kept the text hidden for seconds on slow connections. Module scripts run
+  // once the HTML is parsed, so start now; the event covers later navigations.
+  init();
   document.addEventListener('astro:page-load', init);
 
   // ClientRouter sets history.scrollRestoration = 'manual' and drops the
