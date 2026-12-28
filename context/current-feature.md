@@ -1,6 +1,21 @@
 # Current Feature
 
-**Feature:** Cookie consent and privacy policy (2027 campaign brief, section 2)
+**Feature:** Contact form emails go to externalaffairs@empower.org.ki
+
+## Status
+- 🚀 Merged ff to `main` and pushed 2026-12-28 (branch `fix/contact-form-email`); **sending waits on the Resend setup below**. `astro check` clean (pre-existing Search error only); build passes; sending tested with stand-ins for Strapi and Resend (sent, key missing, Resend refusing, Strapi down, invalid input).
+- **Emails start only after setup (user):** verify empower.org.ki in Resend (DNS is on Vercel; no Resend records on 2026-12-28), add `EMAIL_API_KEY` to the Vercel project for Production, redeploy, send a test message.
+- **Clean-up (user):** delete the "Test Person" entry (t@example.com) in Strapi → Web Form. A test run posted it to production by mistake.
+- Files: `frontend/src/actions/index.ts`, `frontend/.env.example`, this doc.
+
+## What it is
+- Sender was Resend's test address and the recipient a personal Gmail. Now from `website@empower.org.ki` to `externalaffairs@empower.org.ki`; replies go to the visitor.
+- A missing key is now logged instead of skipped silently. The visitor still sees success, since the message is saved in Strapi.
+- **Gotcha:** `STRAPI_URL` is fixed into the build (`access: 'public'`), so setting it at runtime does nothing. Tests of a production build must block network calls to Strapi.
+
+---
+
+**Previous:** Cookie consent and privacy policy (2027 campaign brief, section 2)
 
 ## Status
 - ✅ Completed 2026-12-28 on branch `feature/cookie-consent`, merged ff to `main` and pushed. Policy wording approved by the user (180-day audiences, 24-month analytics). Web Analytics Plus is on (UTM query confirmed), which the 24 months depends on.

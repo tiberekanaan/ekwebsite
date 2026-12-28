@@ -8,15 +8,19 @@ import {
   EMAIL_API_KEY,
 } from 'astro:env/server';
 
-const NOTIFY_FROM = 'onboarding@resend.dev';
-const NOTIFY_TO = 'kanaan.ngutu@gmail.com';
+// Resend only sends from a verified domain: empower.org.ki must be verified there.
+const NOTIFY_FROM = 'Empower Kiribati website <website@empower.org.ki>';
+const NOTIFY_TO = 'externalaffairs@empower.org.ki';
 
 async function sendNotificationEmail(input: {
   name: string;
   email: string;
   message: string;
 }) {
-  if (!EMAIL_API_KEY) return;
+  if (!EMAIL_API_KEY) {
+    console.error('Contact email not sent: EMAIL_API_KEY is not set. The message is saved in Strapi.');
+    return;
+  }
 
   const resend = new Resend(EMAIL_API_KEY);
 
