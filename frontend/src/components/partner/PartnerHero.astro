@@ -5,15 +5,16 @@ import Confirm from './Confirm.astro';
 ---
 
 <!-- Same photo treatment as the homepage hero. Text is not revealed by script:
-     this page takes ad traffic, so the heading must paint straight away. -->
+     this page takes ad traffic, so the heading must paint straight away. The photo is
+     kept small (77 KB on phones) because the overlay hides the lost detail. -->
 <section class="relative flex min-h-[78svh] flex-col overflow-hidden bg-ek-900 text-white">
   <div class="absolute inset-0">
     <Image
       src={heroPhoto}
       alt="Children laughing together in a game under the roof of a maneaba in Kiribati"
-      widths={[480, 750, 1000, 1200]}
-      sizes="(max-width: 640px) 65vw, 100vw"
-      quality={50}
+      widths={[480, 640, 750, 1000, 1200]}
+      sizes="(max-width: 640px) 50vw, 100vw"
+      quality={35}
       class="absolute inset-0 h-full w-full object-cover object-[50%_65%]"
       loading="eager"
       fetchpriority="high"
