@@ -1,0 +1,40 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import CloseBlock from '@/components/blocks/CloseBlock.astro';
+import PartnerMarqueeBlock from '@/components/blocks/PartnerMarqueeBlock.astro';
+import PartnerHero from '@/components/partner/PartnerHero.astro';
+import WhoWeAre from '@/components/partner/WhoWeAre.astro';
+import PartnerImpact from '@/components/partner/PartnerImpact.astro';
+import PartnerResults from '@/components/partner/PartnerResults.astro';
+import Accountability from '@/components/partner/Accountability.astro';
+import EnquiryForm from '@/components/partner/EnquiryForm.astro';
+import FollowUs from '@/components/partner/FollowUs.astro';
+import { fetchGlobal } from '@/lib/global';
+import { fetchSharedHomepageBlocks } from '@/lib/homepage';
+
+const [global, shared] = await Promise.all([fetchGlobal(), fetchSharedHomepageBlocks()]);
+
+// The homepage's three route cards under this page's own heading.
+const waysToPartner = {
+  ...shared.close,
+  title: 'Ways to *partner*',
+  description:
+    'Funders, agencies and community groups each work with us differently. Find the one closest to you, then tell us about it in the form below.',
+};
+---
+
+<Layout
+  title="Partner with us"
+  description="A locally led NGO building I-Kiribati skills, systems and leaders. See what we have delivered in Kiribati and start a conversation about working together."
+  floatingHeader
+>
+  <PartnerHero />
+  <WhoWeAre />
+  <PartnerImpact block={shared.impact} />
+  <PartnerResults />
+  <PartnerMarqueeBlock block={shared.marquee} />
+  <CloseBlock block={waysToPartner} />
+  <Accountability />
+  <EnquiryForm />
+  <FollowUs links={global?.socialLinks} />
+</Layout>

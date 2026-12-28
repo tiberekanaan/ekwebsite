@@ -1,0 +1,42 @@
+---
+import {
+  DEFAULT_IMPACT_METRICS,
+  type ImpactBlockData,
+} from '@/components/blocks/ImpactBlock.astro';
+import Confirm from './Confirm.astro';
+
+interface Props {
+  block: ImpactBlockData;
+}
+
+const { block } = Astro.props;
+
+const metrics = block.metrics && block.metrics.length > 0 ? block.metrics : DEFAULT_IMPACT_METRICS;
+// The homepage's end label carries the month once it is set in Strapi
+// (e.g. "December 2026"); until then it reads "Today".
+const asOf = block.voyageEnd && !/^today$/i.test(block.voyageEnd.trim()) ? block.voyageEnd : null;
+---
+
+<section
+  class="bg-ek-900 bg-[radial-gradient(1000px_500px_at_80%_-10%,rgba(42,128,137,0.45),transparent_60%)] py-24 text-white"
+>
+  <div class="mx-auto max-w-6xl px-7">
+    <h2 class="mb-4 font-serif text-4xl font-bold leading-[1.08] text-white sm:text-5xl" data-reveal>
+      What we have delivered
+    </h2>
+    <p class="text-lg text-[#cfe0db]">
+      As of {asOf ?? <Confirm>month, and all four figures</Confirm>}
+    </p>
+
+    <ul class="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4" data-reveal>
+      {
+        metrics.map((metric) => (
+          <li>
+            <p class="font-serif text-5xl font-bold leading-none text-ek-lime-bright sm:text-6xl">{metric.number}</p>
+            <p class="mt-3 max-w-[14em] text-[#cfe0db]">{metric.label}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

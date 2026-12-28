@@ -8,6 +8,11 @@ const STATIC_PAGES = [
   { slug: 'index', title: siteConfig.name, description: siteConfig.description },
   { slug: 'about', title: 'About', description: `Learn more about ${siteConfig.name}` },
   { slug: 'contact', title: 'Contact', description: `Get in touch with ${siteConfig.name}` },
+  {
+    slug: 'partner-with-us',
+    title: 'Partner with Empower Kiribati',
+    description: 'A locally led NGO building I-Kiribati skills, systems and leaders.',
+  },
   { slug: 'blog', title: 'Blog', description: `Latest articles and updates from ${siteConfig.name}` },
   { slug: 'components', title: 'Component Library', description: 'UI component showcase' },
 ];

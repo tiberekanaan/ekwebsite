@@ -1,0 +1,42 @@
+---
+import type { NavLink } from '@/types/global';
+
+interface Props {
+  /** Social links from Strapi Global. */
+  links?: NavLink[] | null;
+}
+
+const { links } = Astro.props;
+
+const NETWORKS = [
+  { name: 'LinkedIn', match: /linkedin\.com/i, fallback: 'https://linkedin.com/company/empowerkiribati' },
+  { name: 'Facebook', match: /facebook\.com/i, fallback: 'https://facebook.com/empowerkiribati' },
+].map(({ name, match, fallback }) => ({
+  name,
+  href: links?.find((link) => match.test(link.url))?.url ?? fallback,
+}));
+---
+
+<section class="bg-white py-20">
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-7 md:flex-row md:items-center md:justify-between" data-reveal>
+    <div>
+      <h2 class="font-serif text-3xl font-bold text-ek-800">Follow our work</h2>
+      <p class="mt-2 text-ek-muted">News from our programmes and the communities we work with.</p>
+    </div>
+    <div class="flex flex-wrap gap-4">
+      {
+        NETWORKS.map((network) => (
+          <a
+            href={network.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center rounded-full bg-ek-900 px-[22px] py-3 font-condensed text-[0.92rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:bg-ek-600"
+          >
+            Follow on {network.name}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

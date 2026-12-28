@@ -1,0 +1,41 @@
+---
+import { SAFETY_OF_VULNERABLE_PERSONS_URL } from '@/lib/policies';
+import Confirm from './Confirm.astro';
+
+const linkClasses = 'mt-4 inline-block font-semibold text-ek-600 underline underline-offset-4 hover:text-ek-800';
+---
+
+<section class="bg-white py-24">
+  <div class="mx-auto max-w-6xl px-7">
+    <h2
+      class="mb-3 pb-1 bg-gradient-to-r from-ek-800 to-ek-500 bg-clip-text font-serif text-4xl font-bold leading-[1.08] text-transparent sm:text-5xl"
+      data-reveal
+    >
+      How we stay accountable
+    </h2>
+    <span class="mb-12 block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500" aria-hidden="true"></span>
+
+    <div class="grid gap-10 md:grid-cols-3" data-reveal>
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-ek-800">Safeguarding</h3>
+        <p class="mt-3 text-ek-muted">
+          A written policy protects the children, young people and vulnerable adults we work with.
+        </p>
+        <a href={SAFETY_OF_VULNERABLE_PERSONS_URL} target="_blank" rel="noopener noreferrer" class={linkClasses}>
+          Safety of Vulnerable Persons<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-ek-800">Privacy</h3>
+        <p class="mt-3 text-ek-muted">
+          We collect only the personal information a project needs, and use it only for that purpose.
+        </p>
+        <a href="/privacy-policy" class={linkClasses}>Privacy Policy</a>
+      </div>
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-ek-800">Funds</h3>
+        <p class="mt-3 text-ek-muted"><Confirm>one line on how funds are reported</Confirm></p>
+      </div>
+    </div>
+  </div>
+</section>

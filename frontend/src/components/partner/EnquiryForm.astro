@@ -1,0 +1,224 @@
+---
+import { ENQUIRY_EMAIL, ENQUIRY_TYPES } from '@/lib/enquiry';
+
+const inputClasses =
+  'mt-2 block w-full scroll-mt-32 rounded-xl border border-ek-700/25 bg-white px-4 py-3 text-ek-ink shadow-sm focus:border-ek-500 focus:outline-none focus:ring-2 focus:ring-ek-500/30 aria-invalid:border-rose-600';
+const labelClasses = 'block text-sm font-semibold text-ek-ink';
+const errorClasses = 'mt-1.5 text-sm text-rose-700';
+
+interface TextField {
+  name: string;
+  label: string;
+  type: 'text' | 'email';
+  autocomplete: astroHTML.JSX.InputHTMLAttributes['autocomplete'];
+  required: boolean;
+  min?: number;
+  max?: number;
+  message: string;
+}
+
+// `message` shows when the browser finds the field missing or malformed.
+const FIELDS: TextField[] = [
+  { name: 'name', label: 'Your name', type: 'text', autocomplete: 'name', required: true, min: 2, max: 100, message: 'Please enter your name' },
+  { name: 'organisation', label: 'Organisation (optional)', type: 'text', autocomplete: 'organization', required: false, max: 150, message: 'Please check the organisation name' },
+  { name: 'email', label: 'Email address', type: 'email', autocomplete: 'email', required: true, message: 'Please enter a valid email address' },
+  { name: 'country', label: 'Country', type: 'text', autocomplete: 'country-name', required: true, min: 2, max: 100, message: 'Please enter your country' },
+];
+---
+
+<section id="enquiry" class="scroll-mt-20 bg-ek-mist py-24">
+  <div class="mx-auto grid max-w-6xl gap-x-14 gap-y-10 px-7 lg:grid-cols-5">
+    <div class="lg:col-span-2" data-reveal>
+      <h2
+        class="mb-3 pb-1 bg-gradient-to-r from-ek-800 to-ek-500 bg-clip-text font-serif text-4xl font-bold leading-[1.08] text-transparent"
+      >
+        Start a conversation
+      </h2>
+      <span class="mb-6 block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500" aria-hidden="true"></span>
+      <p class="text-lg text-ek-muted">
+        Tell us what you would like to do in Kiribati. We will tell you plainly if we are not the right
+        partner for it.
+      </p>
+      <p class="mt-6 text-ek-muted">
+        You can also write to
+        <a href={`mailto:${ENQUIRY_EMAIL}`} class="whitespace-nowrap font-semibold text-ek-600 underline underline-offset-4 hover:text-ek-800"
+          >{ENQUIRY_EMAIL}</a
+        >.
+      </p>
+    </div>
+
+    <div class="rounded-3xl bg-white p-7 shadow-[0_16px_38px_rgba(15,50,58,0.08)] sm:p-10 lg:col-span-3">
+      <noscript>
+        <p class="text-ek-ink">
+          This form needs JavaScript. Please email us at
+          <a href={`mailto:${ENQUIRY_EMAIL}`} class="font-semibold text-ek-600 underline underline-offset-4">{ENQUIRY_EMAIL}</a>.
+        </p>
+        <style is:inline>
+          #enquiry-form {
+            display: none;
+          }
+        </style>
+      </noscript>
+
+      <!-- The button stays disabled until the script is listening, so a very
+           early submit cannot post to this static page and lose the message. -->
+      <form id="enquiry-form" method="POST" class="space-y-6" novalidate>
+        <div class="grid gap-6 sm:grid-cols-2">
+          {
+            FIELDS.map((field) => (
+              <div>
+                <label for={`enquiry-${field.name}`} class={labelClasses}>{field.label}</label>
+                <input
+                  id={`enquiry-${field.name}`}
+                  name={field.name}
+                  type={field.type}
+                  autocomplete={field.autocomplete}
+                  required={field.required}
+                  minlength={field.min}
+                  maxlength={field.max}
+                  aria-describedby={`enquiry-${field.name}-error`}
+                  data-message={field.message}
+                  class={inputClasses}
+                />
+                <p id={`enquiry-${field.name}-error`} class={errorClasses} hidden />
+              </div>
+            ))
+          }
+        </div>
+
+        <div>
+          <label for="enquiry-enquiry_type" class={labelClasses}>Enquiry type</label>
+          <select
+            id="enquiry-enquiry_type"
+            name="enquiry_type"
+            required
+            aria-describedby="enquiry-enquiry_type-error"
+            data-message="Please choose an enquiry type"
+            class={inputClasses}
+          >
+            <option value="">Choose one</option>
+            {Object.entries(ENQUIRY_TYPES).map(([value, label]) => <option value={value}>{label}</option>)}
+          </select>
+          <p id="enquiry-enquiry_type-error" class={errorClasses} hidden></p>
+        </div>
+
+        <div>
+          <label for="enquiry-message" class={labelClasses}>Message</label>
+          <textarea
+            id="enquiry-message"
+            name="message"
+            rows="6"
+            required
+            minlength="10"
+            maxlength="5000"
+            aria-describedby="enquiry-message-error"
+            data-message="Please write at least 10 characters"
+            class={inputClasses}></textarea>
+          <p id="enquiry-message-error" class={errorClasses} hidden></p>
+        </div>
+
+        <div class="hidden" aria-hidden="true">
+          <label>
+            Leave this empty
+            <input type="text" name="honeypot" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+
+        <p
+          id="enquiry-form-error"
+          role="alert"
+          class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+          hidden
+        >
+          Your message was not sent. Please try again, or email us at
+          <a href={`mailto:${ENQUIRY_EMAIL}`} class="font-semibold underline underline-offset-4">{ENQUIRY_EMAIL}</a>.
+        </p>
+
+        <button
+          type="submit"
+          disabled
+          class="inline-flex w-full cursor-pointer items-center justify-center rounded-full bg-ek-lime px-[22px] py-3 font-condensed text-[0.92rem] font-semibold uppercase tracking-[0.06em] text-ek-900 transition-colors duration-200 hover:bg-ek-lime-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ek-500 focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-60 sm:w-auto"
+        >
+          Send enquiry
+        </button>
+        <p class="text-sm text-ek-muted">
+          We use your details only to reply to your message and keep a record of it. Read our
+          <a href="/privacy-policy" class="font-semibold text-ek-600 underline underline-offset-4 hover:text-ek-800">Privacy Policy</a>.
+        </p>
+      </form>
+
+      <div id="enquiry-success" tabindex="-1" class="focus:outline-none" hidden>
+        <h3 class="font-serif text-2xl font-bold text-ek-800">Enquiry sent</h3>
+        <p class="mt-2 text-ek-muted">Thank you. We will reply to the email address you gave us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { actions, isInputError } from 'astro:actions';
+
+  type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  function setError(field: Field, message: string | null) {
+    const error = document.getElementById(`${field.id}-error`);
+    if (!error) return;
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+  }
+
+  function initEnquiryForm() {
+    const form = document.querySelector<HTMLFormElement>('#enquiry-form');
+    const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const formError = document.getElementById('enquiry-form-error');
+    const success = document.getElementById('enquiry-success');
+    if (!form || !button || !formError || !success) return;
+
+    const fields = [...form.querySelectorAll<Field>('[data-message]')];
+    const focusFirstError = () => fields.find((f) => f.hasAttribute('aria-invalid'))?.focus();
+    const idleLabel = button.textContent;
+    let sending = false;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+
+      formError.hidden = true;
+      fields.forEach((f) => setError(f, f.validity.valid ? null : (f.dataset.message ?? null)));
+      if (!form.checkValidity()) {
+        focusFirstError();
+        return;
+      }
+
+      sending = true;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        const { error } = await actions.submitEnquiry(new FormData(form));
+        if (!error) {
+          form.hidden = true;
+          success.hidden = false;
+          success.focus();
+          return;
+        }
+        const fieldErrors: Record<string, string[] | undefined> = isInputError(error) ? error.fields : {};
+        fields.forEach((f) => setError(f, fieldErrors[f.name]?.[0] ?? null));
+        formError.hidden = fields.some((f) => fieldErrors[f.name]);
+      } catch {
+        // Offline, or the server could not be reached.
+        formError.hidden = false;
+      } finally {
+        sending = false;
+        button.disabled = false;
+        button.textContent = idleLabel;
+      }
+      focusFirstError();
+    });
+
+    button.disabled = false;
+  }
+
+  document.addEventListener('astro:page-load', initEnquiryForm);
+</script>

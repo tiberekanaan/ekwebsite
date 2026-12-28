@@ -3,8 +3,11 @@
 **Feature:** Partner with us page (2027 campaign brief, section 3)
 
 ## Status
-- 📝 Planned 2026-12-28, awaiting approval. No code changed. Branch when approved: `feature/partner-with-us`. Needed live by 2027-01-11.
-- Stays on its branch and Vercel preview until the final text, numbers and photos are in. Nothing links to it before then.
+- 🚧 Built 2026-12-28 on branch `feature/partner-with-us`, pushed for a Vercel preview, not merged. `astro check` clean (pre-existing Search error only), build passes, backend type check passes. Form and layout tests pass with outside calls replaced by stand-ins. **Load time not measured yet:** it needs the Vercel preview. Needed live by 2027-01-11.
+- Stays on its branch and Vercel preview until the final text, numbers and photos are in. Nothing links to it before then. Remove every `<Confirm>` marker (and `Confirm.astro`) before launch.
+- **Deploy order:** the backend fields were pushed to `main` first, on their own (2026-12-28); the form fails until Strapi Cloud has deployed them.
+- The "as of" month comes from the homepage impact entry's `voyageEnd` in Strapi: change "Today" to a month and both pages show it.
+- Results cards are listed in `PartnerResults.astro` (`CARDS`); photo, link and funder come from the programme entry.
 
 ## Goal
 - One page at `/partner-with-us` that tells a donor or regional partner who we are, proves we deliver, and gives a clear next step. The ads point here instead of `/about`.
@@ -68,8 +71,9 @@
 **Previous:** Contact form emails go to external-affairs@empower.org.ki
 
 ## Status
-- 🚀 Merged ff to `main` and pushed 2026-12-28 (branch `fix/contact-form-email`); **sending waits on the Resend setup below**. `astro check` clean (pre-existing Search error only); build passes; sending tested with stand-ins for Strapi and Resend (sent, key missing, Resend refusing, Strapi down, invalid input).
-- **Emails start only after setup (user):** empower.org.ki is verified in Resend (2026-12-28, DNS records confirmed). `EMAIL_API_KEY` added and redeployed. Still to do: a real test message.
+- 🚀 Merged ff to `main` and pushed 2026-12-28 (branch `fix/contact-form-email`); **live and confirmed by a real test message 2026-12-28**. `astro check` clean (pre-existing Search error only); build passes; sending tested with stand-ins for Strapi and Resend (sent, key missing, Resend refusing, Strapi down, invalid input).
+- **Setup:** empower.org.ki is verified in Resend (2026-12-28, DNS records confirmed). `EMAIL_API_KEY` added and redeployed. Real test message received.
+- **Stale token removed 2026-12-28:** Vercel's `STRAPI_API_TOKEN` was rejected by Strapi (401), so contact messages failed and were not saved. The variable is deleted; the forms use the Public role's `create` permission. Do not add it back unless that permission is removed.
 - **Address corrected 2026-12-28** (branch `fix/external-affairs-email`): the right mailbox is `external-affairs@`, with a hyphen. Strapi Global `generalEmail` holds the old spelling and overrides the code in the footer and privacy policy; it must be changed in the admin (user).
 - **Clean-up (user):** delete the "Test Person" entry (t@example.com) in Strapi → Web Form. A test run posted it to production by mistake.
 - Files: `frontend/src/actions/index.ts`, `frontend/.env.example`, this doc.

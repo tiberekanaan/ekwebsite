@@ -20,25 +20,25 @@ export interface ImpactBlockData {
   voyageEnd?: string | null;
 }
 
-interface Props {
-  block: ImpactBlockData;
-}
-
-const { block } = Astro.props;
-
 // Delivery to date, deliberately rounded so the homepage does not need
 // updating every month. Static by donor-review decision: no count-up,
 // no counting methodology here. Precise numbers belong on programme
 // pages with their dates attached.
-const defaults: ImpactMetric[] = [
+export const DEFAULT_IMPACT_METRICS: ImpactMetric[] = [
   { number: '1,500+', label: 'People reached', description: 'through our programmes' },
   { number: '50+', label: 'Organisations', description: 'we have worked alongside' },
   { number: '40+', label: 'Workshops delivered', description: 'since 2024' },
   { number: '5', label: 'Programmes', description: 'delivered or under way' },
 ];
 
+interface Props {
+  block: ImpactBlockData;
+}
+
+const { block } = Astro.props;
+
 const stats: ImpactMetric[] =
-  block.metrics && block.metrics.length > 0 ? block.metrics : defaults;
+  block.metrics && block.metrics.length > 0 ? block.metrics : DEFAULT_IMPACT_METRICS;
 
 const voyageStart = block.voyageStart || 'May 2024';
 const voyageEnd = block.voyageEnd || 'Today';
