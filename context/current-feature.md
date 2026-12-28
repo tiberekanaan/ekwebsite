@@ -3,8 +3,9 @@
 **Feature:** Cookie consent and privacy policy (2027 campaign brief, section 2)
 
 ## Status
-- 🚧 Built 2026-12-28 on branch `feature/cookie-consent`, uncommitted, awaiting user review. Needed live by 2027-01-11, and before the Meta Pixel. Policy wording approved 2026-12-28 (180-day audiences, 24-month analytics). **Web Analytics Plus must be switched on in Vercel** for the 24 months and the UTM reports to be true.
-- `astro check` clean (pre-existing Search error only); build passes; browser tests at 1440 and 390 cover the flows under "Checks before merge", plus GA with a dummy ID. Vercel's real script still needs checking on a preview deployment.
+- ✅ Completed 2026-12-28 on branch `feature/cookie-consent`, merged ff to `main` and pushed. Policy wording approved by the user (180-day audiences, 24-month analytics). Web Analytics Plus is on (UTM query confirmed), which the 24 months depends on.
+- `astro check` clean (pre-existing Search error only); build passes; browser tests at 1440 and 390 cover the flows under "Checks before merge", plus GA with a dummy ID. Vercel's real script checked on the preview: nothing before Accept, one script, one page view per page, nothing after withdrawal.
+- Found, not fixed: `EMAIL_API_KEY` is not among the Vercel project's variables, so contact form emails are probably not sent (messages are still saved in Strapi); the code sends from Resend's test address to a personal Gmail.
 - Files: `frontend/src/lib/consent.ts` (new), `frontend/src/components/layout/ConsentedVercelAnalytics.astro` (new), `frontend/src/components/layout/Analytics.astro`, `frontend/src/components/ui/overlay/ConsentBanner/ConsentBanner.astro`, `frontend/src/config/consent.config.ts`, `frontend/src/layouts/BaseLayout.astro`, `frontend/src/components/empower/Footer.astro`, `frontend/src/components/policy/PolicyLayout.astro`, `frontend/src/pages/{privacy-policy,contact}.astro`, `frontend/astro.config.mjs`, `frontend/.env.example`, this doc.
 - For the Pixel: use `hasConsent('marketing')` from `src/lib/consent.ts` and the `consent-updated` window event.
 
