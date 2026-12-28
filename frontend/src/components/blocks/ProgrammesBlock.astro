@@ -22,12 +22,35 @@ interface Props {
   block: ProgrammesBlockData;
 }
 
+interface ImageFormat {
+  url: string;
+  width: number;
+}
+
+interface ImageFormats {
+  small?: ImageFormat;
+  medium?: ImageFormat;
+  large?: ImageFormat;
+}
+
 const { block } = Astro.props;
 
 const buttonText = block.buttonText ?? 'All our work';
 const buttonLink = block.buttonLink ?? '/our-programs';
 
 const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_URL}${url}`);
+
+// Uploads are full-size camera files (1-2 MB), so use Strapi's resized copies.
+// The original is only a fallback for images too small to have any.
+const cardPhoto = (image: { url: string; alternativeText?: string | null; formats?: unknown }) => {
+  const formats = (image.formats ?? {}) as ImageFormats;
+  const copies = [formats.small, formats.medium, formats.large].filter((f) => f !== undefined);
+  return {
+    src: absoluteUrl(copies.at(-1)?.url ?? image.url),
+    srcset: copies.map((f) => `${absoluteUrl(f.url)} ${f.width}w`).join(', ') || undefined,
+    alt: image.alternativeText ?? '',
+  };
+};
 
 // The four most recent projects, newest first (same ordering as
 // /our-programs). The CMS `items` list is no longer the source — the row
@@ -42,7 +65,7 @@ const cards = (await getCollection('projects'))
   .map((p) => ({
     title: p.data.title,
     href: `/our-programs/${p.data.slug}`,
-    image: p.data.image ?? null,
+    photo: p.data.image ? cardPhoto(p.data.image) : null,
   }));
 ---
 
@@ -55,6 +78,8 @@ const cards = (await getCollection('projects'))
       <span class="mb-5 block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500" aria-hidden="true"></span>
     </div>
 
+    <!-- Photo `sizes`: from sm up the portrait crop shows a photo wider than its card;
+         on phones it asks for less than full sharpness, which the overlay hides. -->
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {
         cards.map((card, i) => (
@@ -64,10 +89,12 @@ const cards = (await getCollection('projects'))
             data-reveal-delay={i * 100}
             class="group relative block overflow-hidden rounded-3xl shadow-[0_10px_30px_rgba(15,50,58,0.12)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_22px_50px_rgba(15,50,58,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-ek-mist focus-visible:ring-ek-500"
           >
-            {card.image?.url ? (
+            {card.photo ? (
               <img
-                src={absoluteUrl(card.image.url)}
-                alt={card.image.alternativeText ?? ''}
+                src={card.photo.src}
+                srcset={card.photo.srcset}
+                sizes="(min-width: 1024px) 440px, (min-width: 640px) 75vw, 60vw"
+                alt={card.photo.alt}
                 loading="lazy"
                 decoding="async"
                 class="aspect-[16/11] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:aspect-[4/5]"

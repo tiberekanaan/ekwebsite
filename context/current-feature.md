@@ -583,7 +583,7 @@ The Meta Pixel bullet must go live no later than the Pixel. If the Pixel slips, 
 
 ## History
 
-- 2026-12-28 — **Faster first text on slow connections** (branch `fix/font-loading`). Every page preloaded 13 font files (about 300 KB, italics included) ahead of the stylesheet, so first text took 3.1 s on slow 4G. Font preloads removed; Ubuntu removed (only used by unimported components; `--font-heading` now points at the serif). Partner strip logos are lazy and all load once the strip is within 1600px, which avoids the old mid-strip pop-in.
+- 2026-12-28 — **Faster first text on slow connections** (branch `fix/font-loading`). Every page preloaded 13 font files (about 300 KB, italics included) ahead of the stylesheet, so first text took 3.1 s on slow 4G. Font preloads removed; Ubuntu removed (only used by unimported components; `--font-heading` now points at the serif). Partner strip logos are lazy and all load once the strip is within 1600px, which avoids the old mid-strip pop-in. Homepage "Featured projects" cards use Strapi's resized photo copies instead of the 1-2 MB originals.
 
 - 2026-11-26 — **NZ High Commission and MWYSSA logos replaced** with tightly cropped user-supplied PNGs (`nzhc-logo.png`, `mwyssa-logo.png`, exported at native resolution); `apply-partner-marquee.js` generalised to a `LOGO_REPLACEMENTS` list and re-run on production (only the two new swaps applied). Ministry of Education, American Spaces and US Embassy logos still carry wide margins. Branch `fix/partner-logos`.
 
