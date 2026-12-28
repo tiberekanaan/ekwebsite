@@ -23,6 +23,16 @@
     "message": {
       "type": "text",
       "required": true
+    },
+    "organisation": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "enquiry_type": {
+      "type": "enumeration",
+      "enum": ["funding", "delivery_partnership", "community_request", "other"]
     }
   }
 }
