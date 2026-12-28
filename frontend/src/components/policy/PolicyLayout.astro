@@ -9,15 +9,18 @@ interface Props {
   subtitle: string;
   /** Meta description for search results. */
   description: string;
+  /** Revision date shown above the body, e.g. "December 28, 2026". */
+  lastUpdated?: string;
 }
 
-const { title, subtitle, description } = Astro.props;
+const { title, subtitle, description, lastUpdated } = Astro.props;
 ---
 
 <Layout title={title} description={description} floatingHeader>
   <PageHeader title={title} description={subtitle} />
   <div class="mx-auto max-w-7xl px-8 py-16">
     <article class="policy-body mx-auto max-w-3xl">
+      {lastUpdated && <p>Last updated: {lastUpdated}</p>}
       <slot />
     </article>
   </div>

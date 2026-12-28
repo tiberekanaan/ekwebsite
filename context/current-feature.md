@@ -1,6 +1,85 @@
 # Current Feature
 
-**Feature:** Safety of Vulnerable Persons links open the Google Drive master document
+**Feature:** Cookie consent and privacy policy (2027 campaign brief, section 2)
+
+## Status
+- 🚧 Built 2026-12-28 on branch `feature/cookie-consent`, uncommitted, awaiting user review. Needed live by 2027-01-11, and before the Meta Pixel. Policy wording approved 2026-12-28 (180-day audiences, 24-month analytics). **Web Analytics Plus must be switched on in Vercel** for the 24 months and the UTM reports to be true.
+- `astro check` clean (pre-existing Search error only); build passes; browser tests at 1440 and 390 cover the flows under "Checks before merge", plus GA with a dummy ID. Vercel's real script still needs checking on a preview deployment.
+- Files: `frontend/src/lib/consent.ts` (new), `frontend/src/components/layout/ConsentedVercelAnalytics.astro` (new), `frontend/src/components/layout/Analytics.astro`, `frontend/src/components/ui/overlay/ConsentBanner/ConsentBanner.astro`, `frontend/src/config/consent.config.ts`, `frontend/src/layouts/BaseLayout.astro`, `frontend/src/components/empower/Footer.astro`, `frontend/src/components/policy/PolicyLayout.astro`, `frontend/src/pages/{privacy-policy,contact}.astro`, `frontend/astro.config.mjs`, `frontend/.env.example`, this doc.
+- For the Pixel: use `hasConsent('marketing')` from `src/lib/consent.ts` and the `consent-updated` window event.
+
+## Goal
+- Nothing that tracks a visitor loads until they press Accept. Declining is as easy as accepting, and the choice can be changed from the footer.
+- The privacy policy explains the tracking and carries a "Last updated" date. The contact form says how the message is used.
+
+## What exists today
+- The Velocity `ConsentBanner` is mounted in `BaseLayout`, so it covers every page, but `PUBLIC_CONSENT_ENABLED` defaults to false and it does not render on the live site.
+- Vercel Analytics is live and loads for everyone. GA4 is supported in code but not on the live homepage. No Meta Pixel.
+- Problems to fix before switching the banner on:
+  - **Mode:** `consent_mode_v2` loads Google scripts before consent. `strict` is the mode the brief needs.
+  - **Double binding:** `initConsentBanner` runs twice on first load, and each run has its own `bindController`, so one click on Accept is handled twice.
+  - **Double GA load:** in strict mode, a returning visitor who saves settings again gets GA injected a second time (`Analytics.astro` never sets `__consentAnalyticsInjected`).
+  - **Withdrawal:** declining after accepting leaves loaded scripts running and their cookies in place.
+  - **Copy:** the banner claims "personalized content", and there is a Preferences category nothing uses.
+
+## Steps
+1. **Consent settings** (`src/config/consent.config.ts`, `astro.config.mjs`, `.env.example`)
+   - Mode `strict`; storage key `ek-consent`; categories Necessary, Analytics, Marketing (Preferences dropped).
+   - Default `PUBLIC_CONSENT_ENABLED` to true and `PUBLIC_PRIVACY_POLICY_URL` to `/privacy-policy`, so no Vercel setting is needed. First check Vercel has no value overriding them.
+   - Banner text: "We use cookies and similar tools to measure visits and to show Empower Kiribati ads to people who have visited this site. They load only if you accept."
+2. **Banner behaviour** (`ConsentBanner.astro`, `Analytics.astro`)
+   - Fix the double binding and the double GA load.
+   - Buttons "Accept" and "Decline" with the same size and weight; "Choose" opens the per-category settings.
+   - On withdrawal: save the choice, expire the `_ga*`, `_fbp` and `_fbc` cookies, reload the page.
+   - Restyle to the ek palette; check keyboard use, focus and the 390px layout.
+3. **Gate Vercel Analytics** (`BaseLayout.astro`)
+   - Replace `<VercelAnalytics />` with a script that calls `inject()` from `@vercel/analytics` once Analytics is accepted. Confirm page changes through `ClientRouter` are still counted, once each.
+   - The existing `consent-updated` event and stored choice are what the Pixel will use for Marketing in the next feature. No Pixel code here.
+4. **Footer link** (`Footer.astro`, `ConsentBanner.astro`)
+   - Add a "Cookie settings" button beside Privacy Policy that opens the settings. Remove the floating shield button, which it replaces.
+5. **Privacy policy** (`privacy-policy.astro`, `PolicyLayout.astro`)
+   - Optional `lastUpdated` prop on `PolicyLayout`, shown at the top; used only on this page.
+   - Insert the new section below as section 3 and renumber the rest to 4–8.
+6. **Contact form notice** (`contact.astro`)
+   - Under the form: "We use your details only to reply to your message and keep a record of it. Read our Privacy Policy."
+
+## Draft policy section (for Kanaan's approval)
+
+> **3. Cookies, Analytics & Advertising**
+>
+> When you first visit, we ask whether you accept analytics and advertising tools. They load only if you accept. The site works the same if you decline.
+>
+> - **Analytics:** We use Vercel Web Analytics to count visits and see which pages are read. It records the pages visited, the referring site or campaign link, device and browser type, and approximate location.
+> - **Advertising:** We use the Meta Pixel, provided by Meta, to measure our Facebook and Instagram campaigns and to show Empower Kiribati ads to people who have visited this site. It records pages visited, device and browser information, approximate location, and actions such as submitting our contact form or following a link to our social media pages. We never send Meta your name, email address, or message. Meta may link this information to your Facebook or Instagram account and process it outside your country under its own privacy policy.
+> - **How long it is kept:** The Meta Pixel cookie lasts up to 90 days. We keep past visitors in our advertising audiences for up to 180 days. We can view analytics records for up to 24 months. Your cookie choice is saved in your browser until you change it or clear your browser data.
+> - **How to opt out:** Choose Decline, or open "Cookie settings" at the bottom of any page at any time. You can also change your ad preferences in your Facebook or Instagram account settings.
+
+The Meta Pixel bullet must go live no later than the Pixel. If the Pixel slips, it is still accurate enough to publish, because the tool loads only on acceptance.
+
+## Decisions needed
+1. **Vercel Analytics waits for Accept:** approved 2026-12-28.
+2. **Vercel only, no GA4:** approved 2026-12-28. The account is on Vercel Pro, whose docs show a 12-month reporting window and no UTM reports; those need Web Analytics Plus ($10/month, 24 months). User chose Plus 2026-12-28.
+3. **Policy wording:** approved 2026-12-28, which is the "Last updated" date. In Meta Ads Manager, set website audiences to 180 days or less.
+
+## Checks before merge
+- `pnpm check` and `pnpm build`.
+- In a browser at 1440 and 390, watching network requests and cookies:
+  - Before a choice, and after Decline: no request to `/_vercel/insights`, Google or Meta.
+  - After Accept: analytics loads once and counts each page change once.
+  - Reload and page changes: the choice is remembered and the banner stays away.
+  - Footer "Cookie settings" reopens the choice; withdrawing stops the tools and clears their cookies.
+  - Banner works by keyboard and does not cover the contact form's button on a phone.
+- Vercel's script is served only on Vercel, so repeat the Accept check on a preview deployment.
+
+## Not included
+- Meta Pixel and its events (section 1), Partner with us page (section 3), extra contact form fields and email address (section 5).
+- Asking again after a set period. Some regulators recommend this; it was not confirmed for Ireland.
+- Consent for embedded YouTube and Vimeo videos. The resource pages can embed them, and those players may set cookies; needs its own decision if such videos are published.
+- The policy text is a draft, not legal advice. Irish guidance found (2020) asks for a reject or manage option as prominent as Accept, which this plan meets; check the regulator's site for anything newer.
+
+---
+
+**Previous:** Safety of Vulnerable Persons links open the Google Drive master document
 
 ## Status
 - ✅ Completed 2026-11-26 on branch `fix/safety-policy-drive-link`, merged ff to `main` and pushed. `astro check` clean (pre-existing Search error only); build passes; footer (every page) and the Privacy Policy link to the Drive file with `target="_blank"`; nothing links to `/safety-of-vulnerable-persons` any more.

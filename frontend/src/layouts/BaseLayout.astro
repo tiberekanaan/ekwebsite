@@ -3,7 +3,7 @@ import '@/styles/global.css';
 import SEO from '@/components/seo/SEO.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import Analytics from '@/components/layout/Analytics.astro';
-import VercelAnalytics from '@vercel/analytics/astro';
+import ConsentedVercelAnalytics from '@/components/layout/ConsentedVercelAnalytics.astro';
 import ConsentBanner from '@/components/ui/overlay/ConsentBanner';
 import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
@@ -94,8 +94,8 @@ if (includeOrgSchema) {
     <!-- Analytics (loads if PUBLIC_GA_MEASUREMENT_ID or PUBLIC_GTM_ID is set) -->
     <Analytics />
 
-    <!-- Vercel Web Analytics (no-op outside Vercel; script served at /_vercel/insights) -->
-    <VercelAnalytics />
+    <!-- Vercel Web Analytics, after consent (script served at /_vercel/insights on Vercel only) -->
+    <ConsentedVercelAnalytics />
 
     <!-- Client-side routing for view transitions -->
     <ClientRouter />
@@ -124,6 +124,11 @@ if (includeOrgSchema) {
       Skip to content
     </a>
 
+    <!-- Before the header so keyboard users reach it first; the wrapper keeps it above the navbar. -->
+    <div class="relative z-[60]">
+      <ConsentBanner />
+    </div>
+
     <slot name="header" />
 
     <main id="main-content" class="flex-1" data-pagefind-body>
@@ -131,7 +136,5 @@ if (includeOrgSchema) {
     </main>
 
     <slot name="footer" />
-
-    <ConsentBanner />
   </body>
 </html>

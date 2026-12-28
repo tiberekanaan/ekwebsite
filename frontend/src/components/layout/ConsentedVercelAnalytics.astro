@@ -1,0 +1,50 @@
+---
+/**
+ * Vercel Web Analytics, loaded only once the visitor accepts the Analytics
+ * category. Mirrors @vercel/analytics/astro (manual page views, so ClientRouter
+ * navigations count once each), which would otherwise load for everyone.
+ */
+---
+
+<meta
+  name="page-route"
+  content={Astro.url.pathname}
+  data-params={JSON.stringify(Astro.params)}
+/>
+
+<script>
+  import { computeRoute, inject, pageview } from '@vercel/analytics';
+  import { hasConsent } from '@/lib/consent';
+
+  let injected = false;
+  let counted = false;
+
+  function countPage() {
+    if (counted || !hasConsent('analytics')) return;
+    const page = document.querySelector<HTMLMetaElement>('meta[name="page-route"]');
+    if (!page) return;
+    counted = true;
+
+    // ClientRouter drops the script tag when it swaps <head>, but the script
+    // stays loaded, so inject() must not run again on the next page.
+    if (!injected) {
+      injected = true;
+      inject(
+        {
+          disableAutoTrack: true,
+          framework: 'astro',
+          basePath: import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_BASEPATH,
+        },
+        import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG,
+      );
+    }
+    const path = page.content;
+    pageview({ route: computeRoute(path, JSON.parse(page.dataset.params ?? '{}')), path });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    counted = false;
+    countPage();
+  });
+  window.addEventListener('consent-updated', countPage);
+</script>
