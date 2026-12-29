@@ -320,6 +320,18 @@ export interface SharedChallengeStep extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedFundingPeriod extends Struct.ComponentSchema {
+  collectionName: 'components_shared_funding_periods';
+  info: {
+    description: 'One funding period of a renewed programme, such as 2026\u201327. The last one listed is highlighted.';
+    displayName: 'Funding Period';
+    icon: 'calendar';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedFutureStat extends Struct.ComponentSchema {
   collectionName: 'components_shared_future_stats';
   info: {
@@ -432,13 +444,15 @@ export interface SharedProgrammeItem extends Struct.ComponentSchema {
 export interface SharedProgrammePartner extends Struct.ComponentSchema {
   collectionName: 'components_shared_programme_partners';
   info: {
-    description: "A partner's involvement in one programme, with its role in that programme (funder or co-implementer).";
+    description: "A partner's involvement in one programme, with its role in that programme (funder, co-implementer or partner).";
     displayName: 'Programme Partner';
     icon: 'handHeart';
   };
   attributes: {
     partner: Schema.Attribute.Relation<'oneToOne', 'api::partner.partner'>;
-    partner_role: Schema.Attribute.Enumeration<['funder', 'co_implementer']> &
+    partner_role: Schema.Attribute.Enumeration<
+      ['funder', 'co_implementer', 'partner']
+    > &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'funder'>;
   };
@@ -511,6 +525,7 @@ declare module '@strapi/strapi' {
       'shared.area-item': SharedAreaItem;
       'shared.challenge-item': SharedChallengeItem;
       'shared.challenge-step': SharedChallengeStep;
+      'shared.funding-period': SharedFundingPeriod;
       'shared.future-stat': SharedFutureStat;
       'shared.impact-metric': SharedImpactMetric;
       'shared.link': SharedLink;

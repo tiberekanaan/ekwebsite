@@ -152,13 +152,22 @@ async function onDemandPages() {
   };
   const [news, projects, resources, blogs] = await Promise.all([
     list('/api/news-updates?fields[0]=slug&fields[1]=title&pagination[pageSize]=200'),
-    list('/api/projects?fields[0]=title&pagination[pageSize]=200'),
+    // no `fields`: naming `slug` would fail until Strapi has that field
+    list('/api/projects?populate=*&pagination[pageSize]=200'),
     list('/api/resources?fields[0]=title&pagination[pageSize]=200'),
     list('/api/blogs?fields[0]=title&pagination[pageSize]=200'),
   ]);
+  // Upcoming programmes have no page, and a completed programme with
+  // components is shown only on the Our Work page.
+  const parents = new Set(projects.map((p) => p.component_of?.documentId));
+  const programmePages = projects.filter(
+    (p) =>
+      !['upcoming', 'planned', 'agreed_not_started'].includes(p.project_status) &&
+      !(p.project_status === 'completed' && parents.has(p.documentId)),
+  );
   return [
     ...news.map((n) => `/news/${n.slug || slugifyTitle(n.title)}`),
-    ...projects.map((p) => `/our-programs/${slugifyTitle(p.title)}`),
+    ...programmePages.map((p) => `/our-programs/${p.slug || slugifyTitle(p.title)}`),
     ...resources.map((r) => `/resources/${r.documentId}`),
     ...blogs.map((b) => `/blog/${b.documentId}`),
   ].map((path) => new URL(path, SITE).href);
@@ -174,6 +183,13 @@ export default defineConfig({
         context: 'server',
         access: 'public',
         default: 'http://localhost:1337',
+      }),
+      // Vercel previews show draft programmes and partners, so new ones can be
+      // approved before they are published. Never true on the live site.
+      STRAPI_DRAFTS: envField.boolean({
+        context: 'server',
+        access: 'public',
+        default: process.env.VERCEL_ENV === 'preview',
       }),
       STRAPI_TOKEN: envField.string({
         context: 'server',

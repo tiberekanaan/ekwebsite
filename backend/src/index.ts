@@ -153,7 +153,7 @@ const MARQUEE_PARTNERS: {
   role: 'funder' | 'government';
   display_order: number;
 }[] = [
-  { name: 'U.S. Embassy Suva', role: 'funder', display_order: 1 },
+  { name: 'US Embassy Suva', role: 'funder', display_order: 1 },
   { name: 'New Zealand High Commission', role: 'funder', display_order: 2 },
   { name: 'Caritas', role: 'funder', display_order: 3 },
   {

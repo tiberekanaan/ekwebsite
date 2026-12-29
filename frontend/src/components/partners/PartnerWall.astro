@@ -1,0 +1,99 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { partnerLogoSrc } from '@/lib/partner-logo';
+
+interface Props {
+  /** Already in display order. */
+  partners: CollectionEntry<'partners'>[];
+  intro: string;
+  ctaHeading: string;
+  ctaText: string;
+  ctaLabel: string;
+  ctaUrl: string;
+}
+
+const { partners, intro, ctaHeading, ctaText, ctaLabel, ctaUrl } = Astro.props;
+
+// On wide screens the lime panel fills the last row of four. With one space or
+// none left it takes a full row.
+const PANEL_SPAN: Record<number, string> = {
+  1: 'min-[961px]:col-span-3',
+  2: 'min-[961px]:col-span-2',
+};
+const panelSpan = PANEL_SPAN[partners.length % 4] ?? '';
+
+// var(--ek-…, value): the new site theme's colours, with the value used until it is in place.
+const focusRing =
+  'focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[var(--ek-ink,#0b2b30)]';
+---
+
+<section
+  class="bg-[var(--ek-white,#ffffff)] px-5 py-14 text-[var(--ek-ink,#0b2b30)] min-[641px]:px-8 min-[641px]:py-[88px]"
+  aria-labelledby="partners-title"
+>
+  <div class="mx-auto max-w-[1160px]">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-x-20 gap-y-6" data-reveal>
+      <h2
+        id="partners-title"
+        class="max-w-[620px] flex-[1_1_300px] font-serif text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.12] font-bold"
+      >
+        The organizations beside us
+      </h2>
+      <p
+        class="max-w-[420px] flex-[1_1_300px] text-lg leading-relaxed text-[var(--ek-muted,#3f5560)]"
+      >
+        {intro}
+      </p>
+    </div>
+
+    <ul
+      class="grid grid-cols-2 gap-3.5 min-[641px]:grid-cols-3 min-[641px]:gap-5 min-[961px]:grid-cols-4"
+    >
+      {
+        partners.map(({ id, data }) => (
+          <li>
+            <a
+              href={`/our-partners/${id}`}
+              class:list={[
+                'flex h-full min-h-52 flex-col items-center justify-between gap-[18px] rounded-[var(--ek-radius-md,20px)] border border-[var(--ek-line,#d5dfcc)] bg-[var(--ek-white,#ffffff)] px-3.5 pt-7 pb-[22px] text-center transition-colors hover:border-[var(--ek-link,#176776)]',
+                focusRing,
+              ]}
+            >
+              <span class="flex h-[88px] w-full items-center justify-center">
+                <img
+                  src={partnerLogoSrc(data.logo)}
+                  alt=""
+                  loading="lazy"
+                  class="h-[88px] max-w-[min(180px,100%)] object-contain"
+                />
+              </span>
+              <span class="flex min-h-[46px] items-center text-base leading-[1.4] font-medium">
+                {data.name}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+      <li
+        class:list={[
+          'col-span-full flex min-h-52 flex-wrap items-center justify-between gap-x-10 gap-y-6 rounded-[var(--ek-radius-md,20px)] bg-[var(--ek-lime-200,#d9ec94)] p-7 min-[641px]:px-10 min-[641px]:py-8',
+          panelSpan,
+        ]}
+      >
+        <div class="max-w-[480px] flex-[1_1_260px]">
+          <h3 class="mb-2.5 font-serif text-[2rem] leading-[1.2] font-bold">{ctaHeading}</h3>
+          <p class="text-[1.0625rem] leading-[1.55]">{ctaText}</p>
+        </div>
+        <a
+          href={ctaUrl}
+          class:list={[
+            'flex min-h-12 items-center rounded-full bg-[var(--ek-green-900,#072428)] px-[26px] text-base font-semibold text-white transition-opacity hover:opacity-90',
+            focusRing,
+          ]}
+        >
+          {ctaLabel}
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>

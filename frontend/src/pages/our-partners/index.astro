@@ -1,11 +1,15 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import PageHeader from '@/components/PageHeader.astro';
+import PartnerWall from '@/components/partners/PartnerWall.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { marked } from 'marked';
 import { STRAPI_URL } from 'astro:env/server';
 import { programmeHasPartner } from '@/lib/programme-partners';
+import { publicProgrammes } from '@/lib/programmes';
+import { withDrafts } from '@/lib/strapi-drafts';
+import { absoluteUrl } from '@/lib/strapi-image';
 // Fallback photo when no image is uploaded to the Partners Page single type —
 // overwrite with a real photo of partners working together and set alt below.
 import fallbackPhoto from '@/assets/images/community/impact-engagement-01.jpg';
@@ -24,7 +28,7 @@ type PartnersPage = {
   ctaUrl: string | null;
 };
 
-const res = await fetch(`${STRAPI_URL}/api/partners-page?populate=*`);
+const res = await fetch(`${STRAPI_URL}${withDrafts('/api/partners-page?populate=*')}`);
 let page: PartnersPage | null = null;
 
 if (res.ok) {
@@ -47,7 +51,7 @@ const introHtml = page?.intro ? marked.parse(page.intro) : '';
 const ctaHeading = page?.ctaHeading ?? 'Become a partner';
 const ctaText =
   page?.ctaText ??
-  "Whether you bring funding, expertise, delivery capacity, or deep community roots — there's a place for you in this work.";
+  'Whether you bring funding, expertise, delivery capacity, or deep community roots, there is a place for you in this work.';
 const ctaLabel = page?.ctaLabel ?? 'Start the conversation';
 const ctaUrl = page?.ctaUrl ?? '/contact';
 
@@ -57,22 +61,12 @@ const partners = (await getCollection('partners')).sort((a, b) =>
 
 // Programme links resolved from the programme side so partners attached only
 // through the role-carrying partner_links component are counted too.
-const allProjects = await getCollection('projects');
-const programmeCountByPartner = new Map(
-  partners.map((p) => [
-    p.id,
-    allProjects.filter((project) => programmeHasPartner(project.data, p.id)).length,
-  ]),
-);
+const allProjects = publicProgrammes(await getCollection('projects'));
 const projectIds = new Set(
   allProjects
     .filter((project) => partners.some((p) => programmeHasPartner(project.data, p.id)))
     .map((project) => project.id),
 );
-
-const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_URL}${url}`);
-
-const arrowRight = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
 ---
 
 <Layout title={title} description={description} floatingHeader>
@@ -136,99 +130,12 @@ const arrowRight = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
     </div>
   </section>
 
-  {/* Partner grid */}
-  <section class="bg-ek-mist py-24">
-    <div class="mx-auto w-full max-w-6xl px-7">
-      <div class="mb-14 max-w-[640px]" data-reveal>
-        <h2
-          class="mb-4 bg-gradient-to-r from-ek-800 to-ek-500 bg-clip-text font-serif text-4xl font-bold leading-[1.08] text-transparent sm:text-5xl"
-        >
-          The organizations beside us
-        </h2>
-        <span
-          class="block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500"
-          aria-hidden="true"></span>
-      </div>
-
-      {
-        partners.length === 0 ? (
-          <p class="py-16 text-center text-ek-muted" data-reveal>
-            No partners published yet.
-          </p>
-        ) : (
-          <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {partners.map((partner, idx) => {
-              const { name, logo } = partner.data;
-              const linkedCount = programmeCountByPartner.get(partner.id) ?? 0;
-              return (
-                <li data-reveal data-reveal-delay={(idx % 3) * 80}>
-                  <a
-                    href={`/our-partners/${partner.id}`}
-                    class="group flex h-full flex-col items-start gap-5 rounded-2xl border border-ek-700/10 bg-white p-7 transition-all duration-200 hover:-translate-y-1 hover:border-ek-lime/60 hover:shadow-[0_16px_38px_rgba(15,50,58,0.1)]"
-                  >
-                    <div class="flex h-24 w-full items-center justify-center rounded-xl bg-ek-mist ring-1 ring-ek-700/10 transition-colors duration-200 group-hover:bg-ek-mist/60">
-                      {logo ? (
-                        <img
-                          src={absoluteUrl(logo.url)}
-                          alt={logo.alternativeText ?? `${name} logo`}
-                          class="max-h-16 max-w-[70%] object-contain transition-transform duration-200 group-hover:scale-[1.04]"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <span class="px-4 text-center font-condensed text-sm font-semibold uppercase tracking-[0.18em] text-ek-600">
-                          {name}
-                        </span>
-                      )}
-                    </div>
-                    <h3 class="font-serif text-xl font-bold leading-snug text-ek-800 transition-colors group-hover:text-ek-600">
-                      {name}
-                    </h3>
-                    <span class="mt-auto inline-flex items-center gap-2 rounded-full bg-ek-900 px-4 py-1.5 font-condensed text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-ek-lime-bright">
-                      {linkedCount} {linkedCount === 1 ? 'project' : 'projects'}
-                      <span
-                        class="transition-transform duration-200 group-hover:translate-x-0.5"
-                        set:html={arrowRight}
-                      />
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        )
-      }
-    </div>
-  </section>
-
-  {/* Closing CTA — dark band */}
-  <section class="bg-gradient-to-b from-ek-900 to-ek-800 py-24 text-white">
-    <div class="mx-auto w-full max-w-6xl px-7">
-      <div class="max-w-[640px]" data-reveal>
-        <h2
-          class="mb-4 bg-gradient-to-r from-white to-ek-lime-bright bg-clip-text font-serif text-4xl font-bold leading-[1.08] text-transparent sm:text-5xl"
-        >
-          {ctaHeading}
-        </h2>
-        <span
-          class="mb-5 block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500"
-          aria-hidden="true"></span>
-        <p class="text-lg text-[#b9cdc8]">{ctaText}</p>
-      </div>
-      <div class="mt-10 flex flex-wrap items-center gap-4" data-reveal data-reveal-delay="120">
-        <a
-          href={ctaUrl}
-          class="inline-flex items-center gap-2 rounded-full bg-ek-lime px-[22px] py-3 font-condensed text-[0.92rem] font-semibold uppercase tracking-[0.06em] text-ek-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-ek-lime-bright hover:shadow-[0_8px_22px_rgba(174,203,58,0.3)]"
-        >
-          {ctaLabel}
-          <span set:html={arrowRight} />
-        </a>
-        <a
-          href="/our-programs"
-          class="inline-flex items-center gap-2 rounded-full border-[1.5px] border-white/35 px-[22px] py-3 font-condensed text-[0.92rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:border-ek-lime-bright hover:text-ek-lime-bright"
-        >
-          See our programs
-        </a>
-      </div>
-    </div>
-  </section>
+  <PartnerWall
+    partners={partners}
+    intro={description}
+    ctaHeading={ctaHeading}
+    ctaText={ctaText}
+    ctaLabel={ctaLabel}
+    ctaUrl={ctaUrl}
+  />
 </Layout>

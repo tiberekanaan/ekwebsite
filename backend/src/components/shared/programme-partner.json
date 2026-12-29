@@ -3,7 +3,7 @@
   "info": {
     "displayName": "Programme Partner",
     "icon": "handHeart",
-    "description": "A partner's involvement in one programme, with its role in that programme (funder or co-implementer)."
+    "description": "A partner's involvement in one programme, with its role in that programme (funder, co-implementer or partner)."
   },
   "options": {},
   "attributes": {
@@ -14,7 +14,7 @@
     },
     "partner_role": {
       "type": "enumeration",
-      "enum": ["funder", "co_implementer"],
+      "enum": ["funder", "co_implementer", "partner"],
       "required": true,
       "default": "funder"
     }

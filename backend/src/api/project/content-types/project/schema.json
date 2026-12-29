@@ -25,6 +25,17 @@
         }
       }
     },
+    "slug": {
+      "type": "uid"
+    },
+    "card_summary": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "description": {
       "type": "richtext",
       "pluginOptions": {
@@ -41,9 +52,21 @@
     },
     "project_status": {
       "type": "enumeration",
-      "enum": ["running", "completed", "planned", "agreed_not_started"]
+      "enum": ["running", "upcoming", "completed", "planned", "agreed_not_started"]
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
     },
     "objectives": {
+      "type": "richtext",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "next_steps": {
       "type": "richtext",
       "pluginOptions": {
         "i18n": {
@@ -58,6 +81,30 @@
           "localized": true
         }
       }
+    },
+    "dates": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "year": {
+      "type": "string"
+    },
+    "funding_note": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "funding_periods": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.funding-period"
     },
     "metrics": {
       "type": "richtext",
@@ -77,6 +124,23 @@
       "type": "component",
       "repeatable": true,
       "component": "shared.programme-partner"
+    },
+    "show_funder_when_upcoming": {
+      "type": "boolean",
+      "default": false
+    },
+    "component_of": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::project.project"
+    },
+    "component_name": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
     },
     "strategy": {
       "type": "relation",

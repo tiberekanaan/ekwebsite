@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_shared_funding_periods",
+  "info": {
+    "displayName": "Funding Period",
+    "icon": "calendar",
+    "description": "One funding period of a renewed programme, such as 2026–27. The last one listed is highlighted."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
