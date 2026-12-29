@@ -5,8 +5,9 @@ import { programmePartners } from '@/lib/programme-partners';
 import Confirm from './Confirm.astro';
 
 interface ResultCard {
-  /** Programme entry that supplies the photo, link and funder. */
+  /** Programme entry that supplies the photo and funder, and the link unless `href` is set. */
   slug: string;
+  href?: string;
   title: string;
   summary: string;
   /** Left out until confirmed; the card then shows a marker. */
@@ -17,7 +18,9 @@ interface ResultCard {
 const CARDS: ResultCard[] = [
   {
     slug: 'empowering-community-leadership-community-organisation-leaders',
-    title: 'Empowering Community Leadership',
+    // The card covers all three workshops, which share a panel on Our Work
+    href: '/our-programs#empowering-community-leaders',
+    title: 'Empowering Community Leaders',
     summary:
       'Civil society, faith and community leaders each took two days of leadership, digital and financial literacy training in June and July 2026.',
     numberLabel: 'leaders trained',
@@ -54,7 +57,7 @@ const cards = CARDS.flatMap((card) => {
   return [
     {
       ...card,
-      href: `/our-programs/${card.slug}`,
+      href: card.href ?? `/our-programs/${card.slug}`,
       funders: programmePartners(programme)
         .filter((p) => p.role === 'funder' && nameable.has(p.documentId))
         .map((p) => p.name),
