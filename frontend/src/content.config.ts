@@ -225,7 +225,7 @@ const projects = defineCollection({
         'populate[testimonials]=true',
         'populate[partner_links][populate][partner]=true',
       ].join('&');
-    let entries: (StrapiEntry & { title: string })[];
+    let entries: (StrapiEntry & { title: string; slug?: string | null })[];
     try {
       entries = await fetchStrapi<StrapiEntry & { title: string }>(deepPopulate);
     } catch {
@@ -233,8 +233,9 @@ const projects = defineCollection({
     }
     return entries.map(({ documentId, id: _strapiNumericId, ...rest }) => ({
       id: documentId,
-      slug: slugify(rest.title),
       ...rest,
+      // An empty web address keeps the title-based one
+      slug: rest.slug || slugify(rest.title),
     }));
   },
   schema: z.object({
