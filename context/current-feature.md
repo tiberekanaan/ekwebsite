@@ -3,7 +3,9 @@
 **Feature:** Our Work, version 2: Current and Past programmes, area filters, Upcoming cards; Partners page logo wall
 
 ## Status
-- 🚧 Built 2026-12-29 on branch `feature/our-work-programmes`. Strapi fields on `main` (`b1e5165`). Drafts and preview first; nothing is published until the user approves.
+- ✅ Completed 2026-12-29 on branch `feature/our-work-programmes`, merged ff to `main` (`3f50f25`) and pushed. `apply-our-work-v2.js --publish` ran against production the same day; live pages checked.
+- **Still a draft:** Traditional Ecological Knowledge and its funder (see "Waiting for").
+- **To do (user):** delete the Strapi API token and remove it from `backend/.env`.
 - Source: `our-work-developer-instructions-v2.md` with `layout-a-desktop.png` and `layout-a-phone.png` (user, 2026-12-29). Replaces version 1.
 
 ## What it is
@@ -16,9 +18,10 @@
 - **Partners page:** `PartnerWall.astro` logo wall; `partnerLogoSrc()` gives a placeholder when there is no logo.
 - **Draft previews:** Vercel previews read draft programmes, partners and news (`STRAPI_DRAFTS`). Saving a draft does not rebuild a preview; redeploy it.
 - **Gotcha:** Strapi's Public role can read drafts with `?status=draft`, and published entries in full. The page text and exact dates of upcoming programmes were therefore emptied; the text is in `backend/backups/`.
+- **Gotcha:** once Strapi Cloud had the new `slug` field, production builds of the old code on `main` failed: `...rest` overwrote the title-based slug with Strapi's empty one. Fixed on `main` first (`6f4df8b`). A Strapi field with the same name as one the site generates needs the site code ready before it.
 - **Gotcha:** `seedMarqueePartners` in `backend/src/index.ts` recreated "U.S. Embassy Suva" at every Strapi start. It now names the kept entry, "US Embassy Suva".
 
-## Rollout order
+## Rollout order (done)
 1. Strapi fields to `main`; wait for Strapi Cloud.
 2. `node backend/apply-our-work-v2.js` (drafts), push the branch, share the preview, get approval.
 3. Merge to `main`; wait for Vercel and Strapi Cloud. The workshop pages need the new site code before their new names are published, or their addresses break.
