@@ -99,6 +99,8 @@ export interface BlocksImpact extends Struct.ComponentSchema {
     icon: 'chartCircle';
   };
   attributes: {
+    coreMetrics: Schema.Attribute.Component<'shared.impact-metric', true>;
+    coreTitle: Schema.Attribute.String;
     description: Schema.Attribute.Text;
     eyebrow: Schema.Attribute.String;
     metrics: Schema.Attribute.Component<'shared.impact-metric', true>;
