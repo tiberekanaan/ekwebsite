@@ -1,6 +1,25 @@
 # Current Feature
 
-**Feature:** Partner with us page (2027 campaign brief, section 3)
+**Feature:** Homepage "Our impact" cards and new hero photo
+
+## Status
+- 🚧 Going live 2026-12-29 on branch `feature/impact-cards`, in the order below. Kept apart from the unfinished `/partner-with-us` page.
+
+## What it is
+- Impact is a card layout in the site's own colours, replacing the voyage line. `metrics` holds the lime card (first) and the three small cards.
+- New Strapi fields `coreTitle` and `coreMetrics` hold the "Trained in our core areas" card, hidden while empty.
+- Cards use the "Work with us" hover on an inner element, because the `[data-reveal]` transition would replace it. Figures stay static (donor-review decision).
+- Hero photo is `hero-cleanup.jpg`, served at 640 to 2048 px wide.
+- All seven figures confirmed by the user 2026-12-29.
+
+## Rollout order
+1. Backend fields to `main` on their own; wait for Strapi Cloud.
+2. Frontend to `main`.
+3. `node backend/apply-impact-figures.js --dry-run`, then without the flag, against production with a fresh token.
+
+---
+
+**Planned, own branch:** Partner with us page (2027 campaign brief, section 3)
 
 ## Status
 - 📝 Planned 2026-12-28, awaiting approval. No code changed. Branch when approved: `feature/partner-with-us`. Needed live by 2027-01-11.
