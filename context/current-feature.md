@@ -3,7 +3,7 @@
 **Feature:** Partner with us page (2027 campaign brief, section 3)
 
 ## Status
-- 🚧 Built 2026-12-28 on branch `feature/partner-with-us`, pushed for a Vercel preview, not merged. `astro check` clean (pre-existing Search error only), build passes, backend type check passes. Form and layout tests pass with outside calls replaced by stand-ins. **Load time not measured yet:** it needs the Vercel preview. Needed live by 2027-01-11.
+- 🚧 Built 2026-12-28 on branch `feature/partner-with-us`, pushed for a Vercel preview, not merged. `astro check` clean (pre-existing Search error only), build passes, backend type check passes. Form and layout tests pass with outside calls replaced by stand-ins. **Load time met 2026-12-29** after merging the speed fixes from `main`: main content in about 1.5 s on slow 4G (target 3 s). Needed live by 2027-01-11.
 - Stays on its branch and Vercel preview until the final text, numbers and photos are in. Nothing links to it before then. Remove every `<Confirm>` marker (and `Confirm.astro`) before launch.
 - **Deploy order:** the backend fields were pushed to `main` first, on their own (2026-12-28); the form fails until Strapi Cloud has deployed them.
 - The "as of" month comes from the homepage impact entry's `voyageEnd` in Strapi: change "Today" to a month and both pages show it.
@@ -44,13 +44,14 @@
    - Missing content shows as `[CONFIRM]` on the preview.
 5. **Share preview** (`src/pages/og/[...slug].png.ts`)
    - Add this page to the generated share images. A supplied 1200 x 630 image can replace it later.
-6. **Links, at launch** (Strapi admin, no code)
+6. **Links, at launch** (Strapi admin, only once the page is live: Strapi's values override the code)
    - Homepage hero second button: `/contact` → `/partner-with-us`.
-   - Header button: "Contact" → "Partner with us"; Contact moves into the menu.
+   - Global → `headerCta`: "Contact" `/contact` → "Partner with us" `/partner-with-us`.
+   - Global → `navbarLinks`: add "Contact" `/contact` at the end. The code defaults already match both.
    - Partners page button → `/partner-with-us`.
 
 ## Decisions needed
-1. **Header button:** replace the lime "Contact" button with "Partner with us" and move Contact into the menu? Planned as yes; two buttons would crowd the header on smaller screens.
+1. **Header button:** "Partner with us" replaces the lime "Contact" button and Contact moves into the menu. Approved 2026-12-29.
 2. **Partner figure:** the homepage says "3 funding partners", but Strapi lists more funders than that. Which number is right?
 3. **Results cards:** suggested are Empowering Community Leadership (funder: New Zealand High Commission) and the American Space Program, whose entry already records 714 participants and 24 workshops but has no partner linked. Confirm the choice, the numbers and who may be named.
 

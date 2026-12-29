@@ -34,7 +34,7 @@ const lede =
 const primaryText = block.primaryButtonText ?? 'See our work';
 const primaryLink = block.primaryButtonLink ?? '#our-work';
 const secondaryText = block.secondaryButtonText ?? 'Partner with us';
-const secondaryLink = block.secondaryButtonLink ?? '/contact';
+const secondaryLink = block.secondaryButtonLink ?? '/partner-with-us';
 const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_URL}${url}`);
 const cmsPhoto = block.photo?.url
   ? { src: absoluteUrl(block.photo.url), alt: block.photo.alternativeText ?? '' }

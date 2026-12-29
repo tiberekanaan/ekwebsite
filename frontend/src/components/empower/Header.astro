@@ -14,13 +14,13 @@ interface Props {
   logoWhite?: { url: string; alternativeText?: string | null };
   /** Dynamic navbar links from Strapi Global settings; falls back to the hard-coded nav. */
   links?: NavLink[];
-  /** Header CTA pill from Strapi Global settings; falls back to Contact → /contact. */
+  /** Header CTA pill from Strapi Global settings; falls back to Partner with us → /partner-with-us. */
   cta?: NavLink;
 }
 
 const { floating = false, logo, logoWhite: cmsLogoWhite, links, cta } = Astro.props;
 
-const headerCta = cta ?? { label: 'Contact', url: '/contact' };
+const headerCta = cta ?? { label: 'Partner with us', url: '/partner-with-us' };
 
 interface NavItem {
   label: string;
@@ -33,6 +33,7 @@ const defaultNav: NavItem[] = [
   { label: 'Resources', href: '/resources' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 const nav: NavItem[] =
@@ -145,7 +146,7 @@ const isActive = (href: string) => {
             class:list={[
               floating
                 ? [
-                    'rounded-full px-4 py-2 font-serif text-sm font-medium transition-colors',
+                    'rounded-full px-2 py-2 font-serif text-sm font-medium transition-colors lg:px-4',
                     isActive(item.href)
                       ? 'bg-white/10 text-ek-lime-bright group-data-[scrolled]:bg-ek-mist group-data-[scrolled]:text-ek-700'
                       : 'text-white/85 hover:bg-white/10 hover:text-white group-data-[scrolled]:text-ek-ink group-data-[scrolled]:hover:bg-ek-900 group-data-[scrolled]:hover:text-white',
@@ -192,7 +193,7 @@ const isActive = (href: string) => {
       <a
         href={headerCta.url}
         class:list={[
-          'hidden rounded-full text-sm font-semibold text-ek-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 sm:inline-flex',
+          'hidden whitespace-nowrap rounded-full text-sm font-semibold text-ek-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 sm:inline-flex',
           floating
             ? 'bg-ek-lime px-4 py-2 font-condensed text-[0.85rem] font-semibold uppercase tracking-[0.06em] hover:bg-ek-lime-bright'
             : 'bg-lime-300 px-5 py-2.5 text-slate-900 hover:bg-lime-400',
