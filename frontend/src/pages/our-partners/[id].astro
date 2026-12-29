@@ -2,8 +2,9 @@
 import Layout from '@/layouts/Layout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { STRAPI_URL } from 'astro:env/server';
+import { partnerLogoSrc } from '@/lib/partner-logo';
 import { programmeHasPartner } from '@/lib/programme-partners';
+import { programmeSummary } from '@/lib/programme-summary';
 
 export async function getStaticPaths() {
   const partners = await getCollection('partners');
@@ -24,8 +25,6 @@ const { name, logo, website_url } = partner.data;
 // role-carrying partner_links component are covered too.
 const allProjects = await getCollection('projects');
 const linked = allProjects.filter((p) => programmeHasPartner(p.data, partner.id));
-
-const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_URL}${url}`);
 ---
 
 <Layout title={name} description={`${name} — Empower Kiribati partner`} floatingHeader>
@@ -35,20 +34,8 @@ const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_U
     backLabel="Back to partners"
   >
     <div class="mt-7 flex flex-wrap items-center gap-5" data-reveal data-reveal-delay="200">
-      <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-white/20">
-        {
-          logo ? (
-            <img
-              src={absoluteUrl(logo.url)}
-              alt={logo.alternativeText ?? `${name} logo`}
-              class="max-h-20 max-w-[85%] object-contain"
-            />
-          ) : (
-            <span class="text-center text-xs font-bold uppercase tracking-widest text-slate-400">
-              {name}
-            </span>
-          )
-        }
+      <div class="flex h-24 min-w-24 shrink-0 items-center justify-center rounded-xl bg-white px-3 ring-1 ring-white/20">
+        <img src={partnerLogoSrc(logo)} alt="" class="max-h-20 max-w-40 object-contain" />
       </div>
       {
         website_url && (
@@ -87,8 +74,10 @@ const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_U
                     {project.data.title}
                   </a>
                 </h3>
-                {project.data.description && (
-                  <p class="mt-2 line-clamp-3 text-sm text-slate-600">{project.data.description}</p>
+                {programmeSummary(project.data) && (
+                  <p class="mt-2 line-clamp-3 text-sm text-slate-600">
+                    {programmeSummary(project.data)}
+                  </p>
                 )}
               </li>
             ))}

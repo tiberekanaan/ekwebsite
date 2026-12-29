@@ -2,14 +2,16 @@
 import Layout from '@/layouts/Layout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { getCollection } from 'astro:content';
-import { STRAPI_URL } from 'astro:env/server';
-import { statusLabel, statusPillClass } from '@/lib/programme-status';
+import { statusLabel, statusPillClass, statusRank } from '@/lib/programme-status';
 import { programmePartners } from '@/lib/programme-partners';
+import { programmeSummary } from '@/lib/programme-summary';
+import { responsivePhoto } from '@/lib/strapi-image';
 
+// Running, upcoming, completed; newest first within each status.
 const projects = (await getCollection('projects')).sort((a, b) => {
   const aDate = a.data.publishedAt?.valueOf() ?? a.data.createdAt?.valueOf() ?? 0;
   const bDate = b.data.publishedAt?.valueOf() ?? b.data.createdAt?.valueOf() ?? 0;
-  return bDate - aDate;
+  return statusRank(a.data.project_status) - statusRank(b.data.project_status) || bDate - aDate;
 });
 
 // The four strategies, in their seeded order, group the programmes.
@@ -28,16 +30,14 @@ const groups = strategies
   .filter((g) => g.programmes.length > 0);
 
 const ungrouped = projects.filter((p) => !strategies.some((s) => s.id === strategyOf(p)));
-
-const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_URL}${url}`);
 ---
 
 <Layout
   title="Our work"
-  description="The programmes Empower Kiribati is running now and has delivered, grouped under our four areas of work."
+  description="The programmes Empower Kiribati is running, preparing and has delivered, grouped under our four areas of work."
   floatingHeader
 >
-  <PageHeader title="What we are running" />
+  <PageHeader title="Our programmes" />
   <section class="bg-white">
     <div class="mx-auto max-w-7xl px-8 py-12">
       <div class="max-w-3xl" data-reveal>
@@ -53,7 +53,7 @@ const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_U
           <p class="mt-16 text-center text-ek-muted">No programmes published yet.</p>
         ) : (
           <Fragment>
-            {groups.map((group, gi) => (
+            {groups.map((group) => (
               <section id={group.strategy.data.slug} class="mt-16 scroll-mt-28">
                 <div class="mb-8 max-w-[640px]" data-reveal>
                   <h2 class="bg-gradient-to-r from-ek-800 to-ek-500 bg-clip-text font-serif text-3xl font-bold leading-[1.1] text-transparent sm:text-4xl">
@@ -66,18 +66,22 @@ const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_U
                 </div>
                 <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {group.programmes.map((project) => {
-                    const { title, description, image, project_status } = project.data;
+                    const { title, image, project_status } = project.data;
+                    const summary = programmeSummary(project.data);
+                    const photo = image && responsivePhoto(image);
                     const linkedPartners = programmePartners(project.data);
                     return (
                       <li
                         data-reveal
                         class="relative flex h-full flex-col overflow-hidden rounded-2xl border border-ek-700/10 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(15,50,58,0.1)]"
                       >
-                        <div class="aspect-[16/9] w-full overflow-hidden bg-ek-mist">
-                          {image && (
+                        <div class="aspect-[16/9] w-full overflow-hidden bg-ek-900">
+                          {photo && (
                             <img
-                              src={absoluteUrl(image.url)}
-                              alt={image.alternativeText ?? title}
+                              src={photo.src}
+                              srcset={photo.srcset}
+                              sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                              alt={image?.alternativeText ?? ''}
                               class="h-full w-full object-cover"
                               loading="lazy"
                             />
@@ -99,9 +103,7 @@ const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_U
                               {title}
                             </a>
                           </h3>
-                          {description && (
-                            <p class="line-clamp-3 text-sm text-ek-muted">{description}</p>
-                          )}
+                          {summary && <p class="line-clamp-4 text-sm text-ek-muted">{summary}</p>}
                           {linkedPartners.length > 0 && (
                             <div class="mt-auto flex flex-wrap gap-2 pt-2">
                               {linkedPartners.map((partner) => (

@@ -1,10 +1,11 @@
 import type { CollectionEntry } from 'astro:content';
 
-export type ProgrammePartnerRole = 'funder' | 'co_implementer';
+export type ProgrammePartnerRole = 'funder' | 'co_implementer' | 'partner';
 
 export const ROLE_GROUP_LABELS: Record<ProgrammePartnerRole, string> = {
   funder: 'Funded by',
   co_implementer: 'Delivered with',
+  partner: 'In partnership with',
 };
 
 type ProgrammeData = CollectionEntry<'projects'>['data'];

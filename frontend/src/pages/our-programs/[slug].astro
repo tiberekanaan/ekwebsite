@@ -8,6 +8,10 @@ import { STRAPI_URL } from 'astro:env/server';
 import { STRAPI_LOCALES, resolveLang, type Lang } from '@/lib/i18n';
 import { statusLabel, statusPillClass, type ProgrammeStatus } from '@/lib/programme-status';
 import { programmePartners, ROLE_GROUP_LABELS } from '@/lib/programme-partners';
+import { programmeSummary } from '@/lib/programme-summary';
+import { withDrafts } from '@/lib/strapi-drafts';
+import { partnerLogoSrc } from '@/lib/partner-logo';
+import { responsivePhoto } from '@/lib/strapi-image';
 
 export const prerender = false;
 
@@ -15,10 +19,13 @@ interface LocalizedProject {
   documentId: string;
   locale: string;
   title: string;
+  card_summary?: string | null;
   description: string | null;
   project_status: ProgrammeStatus | null;
   objectives: string | null;
+  next_steps?: string | null;
   location: string | null;
+  dates?: string | null;
   metrics: string | null;
   localizations: Array<{ documentId: string; locale: string }> | null;
 }
@@ -33,7 +40,7 @@ if (!project) return new Response(null, { status: 404 });
 const fetchLocalized = async (locale: string): Promise<LocalizedProject | null> => {
   try {
     const res = await fetch(
-      `${STRAPI_URL}/api/projects/${project.id}?locale=${locale}&populate[localizations]=true`,
+      `${STRAPI_URL}${withDrafts(`/api/projects/${project.id}?locale=${locale}&populate[localizations]=true`)}`,
     );
     if (!res.ok) return null;
     const { data } = (await res.json()) as { data: LocalizedProject };
@@ -54,8 +61,14 @@ const title = localized?.title ?? project.data.title;
 const description = localized?.description ?? project.data.description;
 const status = localized?.project_status ?? project.data.project_status;
 const objectives = localized?.objectives ?? project.data.objectives;
+const nextSteps = localized?.next_steps ?? project.data.next_steps;
+const dates = localized?.dates ?? project.data.dates;
 const location = localized?.location ?? project.data.location;
 const metrics = localized?.metrics ?? project.data.metrics;
+const summary = programmeSummary({
+  card_summary: localized?.card_summary ?? project.data.card_summary,
+  description,
+});
 const hasTranslation = (localized?.localizations ?? []).length > 0;
 const currentLang: Lang = localized?.locale === STRAPI_LOCALES.kir ? 'kir' : 'en';
 
@@ -71,7 +84,10 @@ const partnerGroups = [
     label: ROLE_GROUP_LABELS.co_implementer,
     refs: partnerRefs.filter((p) => p.role === 'co_implementer'),
   },
-  { label: 'In partnership with', refs: partnerRefs.filter((p) => p.role === null) },
+  {
+    label: ROLE_GROUP_LABELS.partner,
+    refs: partnerRefs.filter((p) => p.role === 'partner' || p.role === null),
+  },
 ].filter((group) => group.refs.length > 0);
 
 // join heading markers the Strapi editor leaves on their own line ("###\nTitle"),
@@ -80,9 +96,12 @@ const fixOrphanHeadings = (md: string) => md.replace(/^(#{1,6})[ \t]*\r?\n+(?=\S
 
 const descriptionHtml = description ? marked.parse(fixOrphanHeadings(description)) : '';
 const objectivesHtml = objectives ? marked.parse(fixOrphanHeadings(objectives)) : '';
+const nextStepsHtml = nextSteps ? marked.parse(fixOrphanHeadings(nextSteps)) : '';
 const metricsHtml = metrics ? marked.parse(fixOrphanHeadings(metrics)) : '';
 
-const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_URL}${url}`);
+const photo = image ? responsivePhoto(image) : null;
+// Wide photos keep their shape, so the sides are not cropped away.
+const isWidePhoto = (image?.width ?? 0) / (image?.height ?? 1) > 1.6;
 
 // Delivery record: most recent first; totals count delivered sessions only.
 const sortedActivities = [...activities].sort((a, b) => b.date.valueOf() - a.date.valueOf());
@@ -117,7 +136,7 @@ const formatRange = (start: Date, end?: Date | null) => {
 
 <Layout
   title={title}
-  description={description ?? `${title} — an Empower Kiribati program.`}
+  description={summary || `${title} — an Empower Kiribati programme.`}
   floatingHeader
 >
   <PageHeader
@@ -162,6 +181,13 @@ const formatRange = (start: Date, end?: Date | null) => {
           </span>
         )
       }
+      {
+        dates && (
+          <span class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700">
+            {dates}
+          </span>
+        )
+      }
       {hasTranslation && <LanguageToggle current={currentLang} path={Astro.url.pathname} />}
     </div>
   </PageHeader>
@@ -181,52 +207,50 @@ const formatRange = (start: Date, end?: Date | null) => {
 
           {partnerGroups.map((group) => (
             <div class="mt-8">
-              <p class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-400">
-                {group.label}
-              </p>
-              <div class="flex flex-wrap items-center gap-2">
+              <h2 class="mb-3 font-sans text-sm font-semibold text-ek-muted">{group.label}</h2>
+              <ul class="flex flex-wrap gap-3">
                 {group.refs.map((partnerRef) => {
-                  const fullPartner = partnerById.get(partnerRef.documentId);
+                  const logo = partnerById.get(partnerRef.documentId)?.logo;
                   return (
-                    <a
-                      href={`/our-partners/${partnerRef.documentId}`}
-                      class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800"
-                    >
-                      {fullPartner?.logo ? (
+                    <li>
+                      <a
+                        href={`/our-partners/${partnerRef.documentId}`}
+                        class="flex min-h-16 items-center gap-3 rounded-xl border border-ek-700/15 bg-white px-4 py-2 text-sm font-semibold text-ek-700 transition-colors hover:border-ek-500 hover:text-ek-800"
+                      >
                         <img
-                          src={absoluteUrl(fullPartner.logo.url)}
-                          alt={fullPartner.logo.alternativeText ?? partnerRef.name}
-                          class="h-6 w-6 rounded-full object-contain"
+                          src={partnerLogoSrc(logo)}
+                          alt=""
+                          class="h-12 w-auto max-w-28 object-contain"
                           loading="lazy"
                         />
-                      ) : (
-                        <span
-                          aria-hidden="true"
-                          class="h-6 w-6 rounded-full bg-gradient-to-br from-teal-400 to-emerald-500"
-                        />
-                      )}
-                      <span>{partnerRef.name}</span>
-                    </a>
+                        <span>{partnerRef.name}</span>
+                      </a>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
 
         <figure class="lg:col-span-2" data-reveal>
           {
-            image ? (
+            photo ? (
               <img
-                src={absoluteUrl(image.url)}
-                alt={image.alternativeText ?? title}
-                class="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/5"
+                src={photo.src}
+                srcset={photo.srcset}
+                sizes="(min-width: 1024px) 460px, 100vw"
+                alt={image?.alternativeText ?? ''}
+                class:list={[
+                  isWidePhoto ? 'aspect-video' : 'aspect-[4/3]',
+                  'w-full rounded-2xl object-cover shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/5',
+                ]}
                 loading="eager"
               />
             ) : (
               <div
                 aria-hidden="true"
-                class="aspect-[4/3] w-full rounded-2xl bg-gradient-to-br from-teal-600 via-teal-500 to-emerald-600"
+                class="aspect-[4/3] w-full rounded-2xl bg-ek-900"
               />
             )
           }
@@ -242,15 +266,34 @@ const formatRange = (start: Date, end?: Date | null) => {
             <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
               <div>
                 <h2 class="bg-gradient-to-r from-ek-800 to-ek-500 bg-clip-text font-serif text-3xl font-bold tracking-tight text-transparent">
-                  What this program sets out to do
+                  What this programme sets out to do
                 </h2>
                 <span class="mt-4 block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500" aria-hidden="true"></span>
               </div>
               <article
-                class="prose prose-slate max-w-none lg:col-span-2 prose-headings:font-display prose-li:marker:text-teal-600 prose-a:text-teal-700 hover:prose-a:text-teal-900"
+                class="prose prose-slate max-w-none lg:col-span-2 [&_ul]:list-disc prose-headings:font-display prose-li:marker:text-teal-600 prose-a:text-teal-700 hover:prose-a:text-teal-900"
                 set:html={objectivesHtml}
               />
             </div>
+          </section>
+        )
+      }
+      {
+        nextStepsHtml && (
+          <section class="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-3 lg:px-12" data-reveal>
+            <div>
+              <h2 class="bg-gradient-to-r from-ek-800 to-ek-500 bg-clip-text font-serif text-3xl font-bold tracking-tight text-transparent">
+                What happens next
+              </h2>
+              <span
+                class="mt-4 block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500"
+                aria-hidden="true"
+              />
+            </div>
+            <article
+              class="prose prose-slate max-w-none lg:col-span-2 [&_ul]:list-disc prose-a:text-teal-700 hover:prose-a:text-teal-900"
+              set:html={nextStepsHtml}
+            />
           </section>
         )
       }

@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { STRAPI_URL } from 'astro:env/server';
+import { responsivePhoto } from '@/lib/strapi-image';
 
 interface ProgrammeItem {
   title: string;
@@ -22,40 +22,16 @@ interface Props {
   block: ProgrammesBlockData;
 }
 
-interface ImageFormat {
-  url: string;
-  width: number;
-}
-
-interface ImageFormats {
-  small?: ImageFormat;
-  medium?: ImageFormat;
-  large?: ImageFormat;
-}
-
 const { block } = Astro.props;
 
 const buttonText = block.buttonText ?? 'All our work';
 const buttonLink = block.buttonLink ?? '/our-programs';
 
-const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_URL}${url}`);
-
-// Uploads are full-size camera files (1-2 MB), so use Strapi's resized copies.
-// The original is only a fallback for images too small to have any.
-const cardPhoto = (image: { url: string; alternativeText?: string | null; formats?: unknown }) => {
-  const formats = (image.formats ?? {}) as ImageFormats;
-  const copies = [formats.small, formats.medium, formats.large].filter((f) => f !== undefined);
-  return {
-    src: absoluteUrl(copies.at(-1)?.url ?? image.url),
-    srcset: copies.map((f) => `${absoluteUrl(f.url)} ${f.width}w`).join(', ') || undefined,
-    alt: image.alternativeText ?? '',
-  };
-};
-
-// The four most recent projects, newest first (same ordering as
-// /our-programs). The CMS `items` list is no longer the source — the row
-// grows to four automatically as project entries are added.
-const cards = (await getCollection('projects'))
+// Up to four programmes marked "featured" in Strapi, newest first. While none
+// is marked, the four newest programmes are shown.
+const programmes = await getCollection('projects');
+const featured = programmes.filter((p) => p.data.featured);
+const cards = (featured.length > 0 ? featured : programmes)
   .sort((a, b) => {
     const aDate = a.data.publishedAt?.valueOf() ?? a.data.createdAt?.valueOf() ?? 0;
     const bDate = b.data.publishedAt?.valueOf() ?? b.data.createdAt?.valueOf() ?? 0;
@@ -65,7 +41,9 @@ const cards = (await getCollection('projects'))
   .map((p) => ({
     title: p.data.title,
     href: `/our-programs/${p.data.slug}`,
-    photo: p.data.image ? cardPhoto(p.data.image) : null,
+    photo: p.data.image
+      ? { ...responsivePhoto(p.data.image), alt: p.data.image.alternativeText ?? '' }
+      : null,
   }));
 ---
 
@@ -100,7 +78,7 @@ const cards = (await getCollection('projects'))
                 class="aspect-[16/11] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:aspect-[4/5]"
               />
             ) : (
-              <span class="block aspect-[16/11] w-full bg-white sm:aspect-[4/5]" aria-hidden="true" />
+              <span class="block aspect-[16/11] w-full bg-ek-900 sm:aspect-[4/5]" aria-hidden="true" />
             )}
             <span
               class="absolute inset-0 bg-gradient-to-t from-ek-900/95 via-ek-900/45 to-ek-900/5"

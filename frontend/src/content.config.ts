@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { STRAPI_URL } from 'astro:env/server';
+import { withDrafts } from './lib/strapi-drafts';
 
 type StrapiEntry = {
   documentId: string;
@@ -130,7 +131,7 @@ const partnerRef = z.object({
 // returns the component without its nested relation) and dangling links.
 const programmePartnerLink = z.object({
   id: z.number().optional(),
-  partner_role: z.enum(['funder', 'co_implementer']).nullable().optional(),
+  partner_role: z.enum(['funder', 'co_implementer', 'partner']).nullable().optional(),
   partner: partnerRef.nullable().optional(),
 });
 
@@ -171,7 +172,7 @@ const testimonialRef = z.object({
 
 const partners = defineCollection({
   loader: async () => {
-    const entries = await fetchStrapi('/api/partners?populate=*');
+    const entries = await fetchStrapi(withDrafts('/api/partners?populate=*'));
     return entries.map(({ documentId, id: _strapiNumericId, ...rest }) => ({
       id: documentId,
       ...rest,
@@ -225,31 +226,38 @@ const projects = defineCollection({
         'populate[testimonials]=true',
         'populate[partner_links][populate][partner]=true',
       ].join('&');
-    let entries: (StrapiEntry & { title: string })[];
+    let entries: (StrapiEntry & { title: string; slug?: string | null })[];
     try {
-      entries = await fetchStrapi<StrapiEntry & { title: string }>(deepPopulate);
+      entries = await fetchStrapi<StrapiEntry & { title: string }>(withDrafts(deepPopulate));
     } catch {
-      entries = await fetchStrapi<StrapiEntry & { title: string }>('/api/projects?populate=*');
+      entries = await fetchStrapi<StrapiEntry & { title: string }>(
+        withDrafts('/api/projects?populate=*'),
+      );
     }
     return entries.map(({ documentId, id: _strapiNumericId, ...rest }) => ({
       id: documentId,
-      slug: slugify(rest.title),
       ...rest,
+      // An empty web address keeps the title-based one
+      slug: rest.slug || slugify(rest.title),
     }));
   },
   schema: z.object({
     title: z.string(),
     slug: z.string(),
+    card_summary: z.string().nullable().optional(),
     description: z.string().nullable().optional(),
     image: strapiImage,
     // 'on-going' is the pre-spine value; tolerated until the data migration
     // (backend/apply-spine.js) has run against the target Strapi.
     project_status: z
-      .enum(['running', 'completed', 'planned', 'agreed_not_started', 'on-going'])
+      .enum(['running', 'upcoming', 'completed', 'planned', 'agreed_not_started', 'on-going'])
       .nullable()
       .optional(),
+    featured: z.boolean().nullable().optional(),
     objectives: z.string().nullable().optional(),
+    next_steps: z.string().nullable().optional(),
     location: z.string().nullable().optional(),
+    dates: z.string().nullable().optional(),
     metrics: z.string().nullable().optional(),
     partners: z.array(partnerRef).default([]),
     partner_links: z.array(programmePartnerLink).default([]),
