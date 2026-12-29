@@ -67,11 +67,12 @@ if (includeOrgSchema) {
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content={siteConfig.branding.colors.themeColor} />
 
-    <!-- Fonts (Astro Fonts API: emits @font-face + preload, self-hosted) -->
-    <Font cssVariable="--font-inter" preload />
-    <Font cssVariable="--font-ubuntu" preload />
-    <Font cssVariable="--font-saira" preload />
-    <Font cssVariable="--font-playfair" preload />
+    <!-- Fonts (Astro Fonts API: emits @font-face, self-hosted). Not preloaded:
+         preloading fetches every weight and italic ahead of the stylesheet,
+         which held back the first text by over a second on slow connections. -->
+    <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-saira" />
+    <Font cssVariable="--font-playfair" />
 
     <!-- SEO -->
     <SEO

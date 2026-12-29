@@ -41,9 +41,10 @@ const plates = partnerEntries
 // least SET_MIN plates) so the moving strip never shows a gap; the whole set
 // is then duplicated so the -50% translate loops seamlessly: the track has no
 // gap of its own (each set carries its trailing pr-6), so its width is exactly
-// two sets and the reset lands on an identical frame. Logos load eagerly —
-// lazy images clipped by the overflow pop in mid-strip. Only the first
-// occurrence of each partner is exposed to screen readers.
+// two sets and the reset lands on an identical frame. Logos are lazy so they do
+// not compete with the top of the page; the script below loads them all as the
+// strip gets near, because lazy images clipped by the overflow would otherwise
+// pop in mid-strip. Only the first occurrence of each partner is exposed to screen readers.
 const SET_MIN = 8;
 const useMarquee = plates.length >= 2;
 const reps = useMarquee ? Math.ceil(SET_MIN / plates.length) : 1;
@@ -97,6 +98,7 @@ const trackSets = useMarquee ? [false, true] : [false];
                         <img
                           src={logo}
                           alt={p.logo?.alternativeText ?? p.name}
+                          loading="lazy"
                           class="max-h-20 max-w-full object-contain"
                         />
                       ) : (
@@ -115,6 +117,22 @@ const trackSets = useMarquee ? [false, true] : [false];
     </section>
   )
 }
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const viewport = document.querySelector('.partner-marquee-viewport');
+    if (!viewport) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        viewport.querySelectorAll('img').forEach((img) => (img.loading = 'eager'));
+        observer.disconnect();
+      },
+      { rootMargin: '1600px 0px' },
+    );
+    observer.observe(viewport);
+  });
+</script>
 
 <style>
   @keyframes funder-marquee {

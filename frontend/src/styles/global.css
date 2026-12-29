@@ -81,7 +81,7 @@
 
   /* Typography - theme-controlled font stacks */
   --font-sans: var(--font-inter);
-  --font-heading: var(--font-ubuntu);
+  --font-heading: var(--font-serif);
   --font-display: var(--font-serif);
   --font-accent: var(--theme-font-accent);
   --font-mono: var(--theme-font-mono);
