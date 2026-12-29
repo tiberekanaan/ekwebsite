@@ -25,7 +25,7 @@ const asOf = block.voyageEnd && !/^today$/i.test(block.voyageEnd.trim()) ? block
       What we have delivered
     </h2>
     <p class="text-lg text-[#cfe0db]">
-      As of {asOf ?? <Confirm>month, and all four figures</Confirm>}
+      As of {asOf ?? <Confirm>month</Confirm>}
     </p>
 
     <ul class="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4" data-reveal>

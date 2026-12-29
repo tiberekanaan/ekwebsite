@@ -21,6 +21,14 @@
       "repeatable": true,
       "component": "shared.impact-metric"
     },
+    "coreTitle": {
+      "type": "string"
+    },
+    "coreMetrics": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.impact-metric"
+    },
     "note": {
       "type": "text"
     },

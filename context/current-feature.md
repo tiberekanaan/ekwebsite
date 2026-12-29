@@ -1,12 +1,31 @@
 # Current Feature
 
-**Feature:** Partner with us page (2027 campaign brief, section 3)
+**Feature:** Homepage "Our impact" cards and new hero photo
+
+## Status
+- ✅ Completed 2026-12-29 on branch `feature/impact-cards`, pushed to `main` (`1e75209`, `0737d16`); figures written to production Strapi and live on empower.org.ki. Kept apart from the unfinished `/partner-with-us` page.
+
+## What it is
+- Impact is a card layout in the site's own colours, replacing the voyage line. `metrics` holds the lime card (first) and the three small cards.
+- New Strapi fields `coreTitle` and `coreMetrics` hold the "Trained in our core areas" card, hidden while empty.
+- Cards use the "Work with us" hover on an inner element, because the `[data-reveal]` transition would replace it. Figures stay static (donor-review decision).
+- Hero photo is `hero-cleanup.jpg`, served at 640 to 2048 px wide.
+- All seven figures confirmed by the user 2026-12-29.
+
+## Rollout order
+1. Backend fields to `main` on their own; wait for Strapi Cloud.
+2. Frontend to `main`.
+3. `node backend/apply-impact-figures.js --dry-run`, then without the flag, against production with a fresh token.
+
+---
+
+**In progress, own branch:** Partner with us page (2027 campaign brief, section 3)
 
 ## Status
 - 🚧 Built 2026-12-28 on branch `feature/partner-with-us`, pushed for a Vercel preview, not merged. `astro check` clean (pre-existing Search error only), build passes, backend type check passes. Form and layout tests pass with outside calls replaced by stand-ins. **Load time met 2026-12-29** after merging the speed fixes from `main`: main content in about 1.5 s on slow 4G (target 3 s). Needed live by 2027-01-11.
 - Stays on its branch and Vercel preview until the final text, numbers and photos are in. Nothing links to it before then. Remove every `<Confirm>` marker (and `Confirm.astro`) before launch.
 - **Deploy order:** the backend fields were pushed to `main` first, on their own (2026-12-28); the form fails until Strapi Cloud has deployed them.
-- The "as of" month comes from the homepage impact entry's `voyageEnd` in Strapi: change "Today" to a month and both pages show it.
+- The "as of" month comes from the homepage impact entry's `voyageEnd` in Strapi: change "Today" to a month (**still open**; only `/partner-with-us` shows it). The four figures are confirmed.
 - Results cards are listed in `PartnerResults.astro` (`CARDS`); photo, link and funder come from the programme entry.
 
 ## Goal

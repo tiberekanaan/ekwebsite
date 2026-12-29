@@ -1,8 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-// Real photo, pre-cropped 4:5 and graded to the ek palette — regenerate via
-// sharp (1200x1500, teal soft-light overlay) if the source photo changes.
-import heroPhoto from '@/assets/images/hero-photo.jpg';
+import heroPhoto from '@/assets/images/hero-cleanup.jpg';
 import { STRAPI_URL } from 'astro:env/server';
 
 export interface HeroBlockData {
@@ -16,7 +14,7 @@ export interface HeroBlockData {
   primaryButtonLink?: string | null;
   secondaryButtonText?: string | null;
   secondaryButtonLink?: string | null;
-  /** Replaces the bundled (pre-graded) hero photo when set. */
+  /** Replaces the bundled hero photo when set. */
   photo?: { url: string; alternativeText?: string | null } | null;
   /** Still in the CMS payload; no longer rendered. */
   photoLabel?: string | null;
@@ -39,7 +37,7 @@ const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${STRAPI_U
 const cmsPhoto = block.photo?.url
   ? { src: absoluteUrl(block.photo.url), alt: block.photo.alternativeText ?? '' }
   : null;
-const bundledAlt = 'Children laughing together in a game under the roof of a maneaba in Kiribati';
+const bundledAlt = 'Two people collecting litter on a beach between boats and mangroves in Kiribati';
 // `*text*` in the CMS title renders as the lime emphasis (CloseBlock pattern);
 // the fallback is the brief's headline with the same emphasis.
 const titleParts = (block.title || '*Thriving, resilient* futures').split(/\*([^*]+)\*/g);
@@ -48,7 +46,7 @@ const titleParts = (block.title || '*Thriving, resilient* futures').split(/\*([^
 <!--
   Full-bleed photo hero under one even ek-900 overlay (no fades). The overlay
   is strong enough that white body text keeps 4.5:1 and the lime headline
-  emphasis 3:1 even over the brightest pixels in the photo (white shirts).
+  emphasis 3:1 even over the brightest pixels in the photo (white clouds or shirts).
 -->
 <section id="top" class="relative flex min-h-svh flex-col overflow-hidden bg-ek-900 text-white">
   <div class="absolute inset-0 overflow-hidden">
@@ -65,10 +63,12 @@ const titleParts = (block.title || '*Thriving, resilient* futures').split(/\*([^
         <Image
           src={heroPhoto}
           alt={bundledAlt}
-          widths={[600, 1000, 1200]}
+          widths={[640, 1000, 1440, 2048]}
           sizes="100vw"
-          class="hero-photo-drift absolute inset-0 h-full w-full object-cover object-[50%_65%]"
+          quality={60}
+          class="hero-photo-drift absolute inset-0 h-full w-full object-cover object-[65%_85%]"
           loading="eager"
+          fetchpriority="high"
         />
       )
     }
