@@ -25,6 +25,17 @@
         }
       }
     },
+    "slug": {
+      "type": "uid"
+    },
+    "card_summary": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "description": {
       "type": "richtext",
       "pluginOptions": {
@@ -41,7 +52,11 @@
     },
     "project_status": {
       "type": "enumeration",
-      "enum": ["running", "completed", "planned", "agreed_not_started"]
+      "enum": ["running", "upcoming", "completed", "planned", "agreed_not_started"]
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
     },
     "objectives": {
       "type": "richtext",
@@ -51,7 +66,23 @@
         }
       }
     },
+    "next_steps": {
+      "type": "richtext",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "location": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "dates": {
       "type": "string",
       "pluginOptions": {
         "i18n": {

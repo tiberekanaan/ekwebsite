@@ -909,15 +909,28 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
       'oneToMany',
       'api::activity.activity'
     >;
+    card_summary: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    dates: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     description: Schema.Attribute.RichText &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
         };
       }>;
+    featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     image: Schema.Attribute.Media<'images'>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
@@ -936,6 +949,12 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    next_steps: Schema.Attribute.RichText &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     objectives: Schema.Attribute.RichText &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -946,9 +965,10 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
     partners: Schema.Attribute.Relation<'manyToMany', 'api::partner.partner'>;
     pillars: Schema.Attribute.Relation<'manyToMany', 'api::pillar.pillar'>;
     project_status: Schema.Attribute.Enumeration<
-      ['running', 'completed', 'planned', 'agreed_not_started']
+      ['running', 'upcoming', 'completed', 'planned', 'agreed_not_started']
     >;
     publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID;
     strategy: Schema.Attribute.Relation<'manyToOne', 'api::pillar.pillar'>;
     testimonials: Schema.Attribute.Relation<
       'oneToMany',

@@ -432,13 +432,15 @@ export interface SharedProgrammeItem extends Struct.ComponentSchema {
 export interface SharedProgrammePartner extends Struct.ComponentSchema {
   collectionName: 'components_shared_programme_partners';
   info: {
-    description: "A partner's involvement in one programme, with its role in that programme (funder or co-implementer).";
+    description: "A partner's involvement in one programme, with its role in that programme (funder, co-implementer or partner).";
     displayName: 'Programme Partner';
     icon: 'handHeart';
   };
   attributes: {
     partner: Schema.Attribute.Relation<'oneToOne', 'api::partner.partner'>;
-    partner_role: Schema.Attribute.Enumeration<['funder', 'co_implementer']> &
+    partner_role: Schema.Attribute.Enumeration<
+      ['funder', 'co_implementer', 'partner']
+    > &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'funder'>;
   };
