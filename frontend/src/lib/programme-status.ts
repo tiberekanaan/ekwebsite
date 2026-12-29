@@ -35,7 +35,11 @@ export const statusPillClass = (status: ProgrammeStatus): string => {
   }
 };
 
-/** Sort position within an area of work: running, then upcoming, then completed. */
+/** Not started yet: shown as a short card without a link, and its page does not open. */
+export const isUpcoming = (status?: ProgrammeStatus | null): boolean =>
+  status === 'upcoming' || status === 'planned' || status === 'agreed_not_started';
+
+/** Sort position on the Our Work page: running, then upcoming, then completed. */
 export const statusRank = (status?: ProgrammeStatus | null): number => {
   switch (status) {
     case 'running':

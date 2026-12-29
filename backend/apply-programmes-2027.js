@@ -1,4 +1,7 @@
 /**
+ * SUPERSEDED by apply-our-work-v2.js and disabled: running it again would undo
+ * version 2 of the Our Work instructions.
+ *
  * Adds the 2027 programmes to Our Work as DRAFTS, idempotently. Nothing it
  * writes by default is visible on the live site; publish in the admin
  * (partners first, then programmes).
@@ -352,6 +355,7 @@ async function removeDuplicate(backup) {
 }
 
 async function main() {
+  throw new Error("Superseded by apply-our-work-v2.js.");
   if (!TOKEN) throw new Error("Set STRAPI_API_TOKEN");
   const backup = await backUp();
   const { data: strategies } = await api("GET", "/pillars");

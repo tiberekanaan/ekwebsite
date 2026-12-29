@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { funderNames } from '@/lib/programme-partners';
+import { programmeSummary } from '@/lib/programme-summary';
+import { responsivePhoto } from '@/lib/strapi-image';
+
+interface Props {
+  programme: CollectionEntry<'projects'>;
+  components: CollectionEntry<'projects'>[];
+  /** Full name of the area of work. */
+  area?: string;
+}
+
+const { programme, components, area } = Astro.props;
+const { title, slug, dates } = programme.data;
+const summary = programmeSummary(programme.data);
+const funders = funderNames(programme.data);
+---
+
+<article id={slug} class="scroll-mt-28 rounded-3xl bg-ek-paper p-7 sm:p-8 lg:p-10">
+  <div class="grid gap-x-12 gap-y-4 lg:grid-cols-[1fr_260px]">
+    <div>
+      <h3 class="font-serif text-3xl leading-tight font-bold text-ek-800">{title}</h3>
+      {summary && <p class="mt-3 leading-relaxed text-ek-muted">{summary}</p>}
+    </div>
+    <div class="text-sm leading-relaxed text-ek-muted lg:pt-1.5">
+      {dates && <p class="font-semibold text-ek-800">{dates}</p>}
+      {funders && <p>{funders}</p>}
+      {area && <p>{area}</p>}
+    </div>
+  </div>
+  <ul class="mt-8 grid gap-6 sm:grid-cols-3">
+    {
+      components.map(({ data }) => {
+        const photo = data.image && responsivePhoto(data.image);
+        return (
+          <li class="group relative rounded-2xl focus-within:ring-2 focus-within:ring-ek-500 focus-within:ring-offset-4 focus-within:ring-offset-ek-paper">
+            <div class="aspect-video overflow-hidden rounded-2xl bg-ek-mist">
+              {photo && (
+                <img
+                  src={photo.src}
+                  srcset={photo.srcset}
+                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 30vw, 100vw"
+                  alt={data.image?.alternativeText ?? ''}
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+              )}
+            </div>
+            <h4 class="mt-4 font-sans text-base font-semibold text-ek-800">
+              <a
+                href={`/our-programs/${data.slug}`}
+                class="after:absolute after:inset-0 after:content-[''] group-hover:underline focus-visible:outline-none"
+              >
+                {data.component_name || data.title}
+              </a>
+            </h4>
+            {data.dates && <p class="mt-1 text-sm text-ek-muted">{data.dates}</p>}
+          </li>
+        );
+      })
+    }
+  </ul>
+</article>

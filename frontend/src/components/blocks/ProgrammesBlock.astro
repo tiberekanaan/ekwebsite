@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { componentsOf, programmeHref, publicProgrammes } from '@/lib/programmes';
+import { statusRank } from '@/lib/programme-status';
 import { responsivePhoto } from '@/lib/strapi-image';
 
 interface ProgrammeItem {
@@ -27,24 +29,28 @@ const { block } = Astro.props;
 const buttonText = block.buttonText ?? 'All our work';
 const buttonLink = block.buttonLink ?? '/our-programs';
 
-// Up to four programmes marked "featured" in Strapi, newest first. While none
-// is marked, the four newest programmes are shown.
-const programmes = await getCollection('projects');
+// Up to four programmes marked "featured" in Strapi, running ones first, then
+// the newest. While none is marked, all programmes are considered.
+const allProgrammes = await getCollection('projects');
+const programmes = publicProgrammes(allProgrammes);
 const featured = programmes.filter((p) => p.data.featured);
 const cards = (featured.length > 0 ? featured : programmes)
   .sort((a, b) => {
     const aDate = a.data.publishedAt?.valueOf() ?? a.data.createdAt?.valueOf() ?? 0;
     const bDate = b.data.publishedAt?.valueOf() ?? b.data.createdAt?.valueOf() ?? 0;
-    return bDate - aDate;
+    return statusRank(a.data.project_status) - statusRank(b.data.project_status) || bDate - aDate;
   })
   .slice(0, 4)
-  .map((p) => ({
-    title: p.data.title,
-    href: `/our-programs/${p.data.slug}`,
-    photo: p.data.image
-      ? { ...responsivePhoto(p.data.image), alt: p.data.image.alternativeText ?? '' }
-      : null,
-  }));
+  .map((p) => {
+    // A programme without its own photo borrows one from its components
+    const image =
+      p.data.image ?? componentsOf(p, allProgrammes).find((c) => c.data.image)?.data.image;
+    return {
+      title: p.data.title,
+      href: programmeHref(p, allProgrammes),
+      photo: image ? { ...responsivePhoto(image), alt: image.alternativeText ?? '' } : null,
+    };
+  });
 ---
 
 <section id="our-work" class="bg-ek-mist py-24">

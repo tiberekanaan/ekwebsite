@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { funderNames } from '@/lib/programme-partners';
+import { programmeSummary } from '@/lib/programme-summary';
+import { responsivePhoto } from '@/lib/strapi-image';
+
+interface Props {
+  programme: CollectionEntry<'projects'>;
+  /** Full name of the area of work. */
+  area?: string;
+  href?: string;
+}
+
+const { programme, area, href } = Astro.props;
+const { title, image, dates, funding_note, funding_periods } = programme.data;
+const photo = image && responsivePhoto(image);
+const summary = programmeSummary(programme.data);
+const funders = funderNames(programme.data);
+---
+
+<article
+  class="relative flex h-full flex-col overflow-hidden rounded-3xl border border-ek-700/15 bg-white transition-shadow duration-300 focus-within:ring-2 focus-within:ring-ek-500 focus-within:ring-offset-2 hover:shadow-[0_16px_38px_rgba(15,50,58,0.12)]"
+>
+  <div class="aspect-video w-full overflow-hidden bg-ek-mist">
+    {
+      photo && (
+        <img
+          src={photo.src}
+          srcset={photo.srcset}
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+          alt={image?.alternativeText ?? ''}
+          class="h-full w-full object-cover"
+          loading="lazy"
+        />
+      )
+    }
+  </div>
+  <div class="flex flex-1 flex-col p-6 lg:p-7">
+    {area && <p class="mb-2 text-sm text-ek-muted">{area}</p>}
+    <h3 class="font-serif text-2xl leading-tight font-bold text-ek-800">
+      <a
+        href={href}
+        class="transition-colors after:absolute after:inset-0 after:content-[''] hover:text-ek-600 focus-visible:outline-none"
+      >
+        {title}
+      </a>
+    </h3>
+    {summary && <p class="mt-3 leading-relaxed text-ek-muted">{summary}</p>}
+    <div class="mt-auto pt-6 text-sm">
+      {
+        funding_periods.length > 0 ? (
+          <Fragment>
+            {funding_note && <p class="font-semibold text-ek-800">{funding_note}</p>}
+            <ul class="my-2.5 flex gap-2">
+              {funding_periods.map(({ label }, i) => (
+                <li
+                  class:list={[
+                    'flex-1 rounded-lg px-1 py-2 text-center font-semibold whitespace-nowrap text-ek-800',
+                    i === funding_periods.length - 1 ? 'bg-ek-lime' : 'bg-ek-mist',
+                  ]}
+                >
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </Fragment>
+        ) : (
+          dates && <p class="mb-1 font-semibold text-ek-800">{dates}</p>
+        )
+      }
+      {funders && <p class="text-ek-muted">{funders}</p>}
+    </div>
+  </div>
+</article>

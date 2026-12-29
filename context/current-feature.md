@@ -1,35 +1,38 @@
 # Current Feature
 
-**Feature:** Our Work: five new programmes, Upcoming status, card summaries; Partners page logo wall
+**Feature:** Our Work, version 2: Current and Past programmes, area filters, Upcoming cards; Partners page logo wall
 
 ## Status
-- 🚧 Built 2026-12-29 on branch `feature/our-work-programmes` (from `main`). Strapi fields on `main` (`cd6b990`) and live; branch pushed for the preview. Drafts not in Strapi yet: run the script, then redeploy the preview.
-- Source: `our-work-developer-instructions.md` and the PDF "Our Work: upcoming programme pages" (both from the user, 2026-12-29).
+- 🚧 Built 2026-12-29 on branch `feature/our-work-programmes`. Strapi fields on `main` (`b1e5165`). Drafts and preview first; nothing is published until the user approves.
+- Source: `our-work-developer-instructions-v2.md` with `layout-a-desktop.png` and `layout-a-phone.png` (user, 2026-12-29). Replaces version 1.
 
 ## What it is
-- **Strapi (Programme):** new `slug`, `card_summary`, `dates`, `next_steps`, `featured`; `project_status` gains `upcoming`. `shared.programme-partner` role gains `partner` ("In partnership with").
-- **Addresses:** an empty `slug` keeps the title-based address, so existing pages do not move.
-- **Our Work:** heading "Our programmes"; order is running, upcoming, completed; cards show the summary, or the first paragraph without Markdown.
-- **Programme page:** dates, "What happens next", larger partner logos, dark green banner when there is no photo.
-- **Partners page:** `PartnerWall.astro` replaces the cards and the bottom "Become a partner" band. The lime panel fills the last row of four, or takes a full row when one space or none is left. Colours use the new theme's `--ek-*` names with fallbacks, so they switch when the theme lands.
-- **Partner placeholder:** `partnerLogoSrc()` in `src/lib/partner-logo.ts` returns the logo or `/images/partner-placeholder.svg`; used on the Partners, partner and programme pages. The homepage strip still shows the name as text.
-- **Naming consent:** Caritas, Kiribati National Library and the Ministry of Environment agreed to be named (user, 2026-12-29). The script ticks this on their drafts; once published they join the homepage strip, as text until they have logos.
-- **Photos 5 and 6:** the user confirmed on 2026-12-29 that everyone shown agreed. Taken from the PDF (1920 px). Photo 6 replaces the American Space photo. The two files stay out of Git (public repo); the script reads them from `backend/src/seed/assets/programmes/` on the user's computer.
-- **Existing programmes:** card summaries stay as the first paragraph for now (user, 2026-12-29).
-- **Homepage:** "Featured projects" shows programmes marked `featured`; while none is marked, the four newest.
-- **Draft previews:** Vercel previews read draft programmes and partners (`STRAPI_DRAFTS`, on when `VERCEL_ENV` is `preview`). Saving a draft does not rebuild a preview; redeploy it.
-- **Gotcha:** Strapi's Public role can read drafts with `?status=draft`, so drafts are not private.
+- **Our Work:** Current programmes (running, then upcoming) and Past programmes, with filter buttons by area. The homepage's `/our-programs#<area>` links open with that filter on.
+- **Upcoming** (also `planned`, `agreed_not_started`): short card without a link; the page returns 404 and is left out of the sitemap, partner pages and counts. Changing the status to Running and publishing opens the page.
+- **Components:** a programme with `component_of` set is part of another one and is left out of lists and counts. A completed programme with components is a panel on Our Work; its own address redirects there.
+- **Strapi (Programme):** new `year`, `funding_note`, `funding_periods`, `show_funder_when_upcoming`, `component_of`, `component_name`. From version 1: `slug`, `card_summary`, `dates`, `next_steps`, `featured`, status `upcoming`.
+- **Rename:** "Empowering Community Leadership" is now "Empowering Community Leaders", including participant credit lines and the news story. Quotes and page addresses are unchanged.
+- **Homepage:** "Featured projects" shows up to four programmes marked `featured`, running first.
+- **Partners page:** `PartnerWall.astro` logo wall; `partnerLogoSrc()` gives a placeholder when there is no logo.
+- **Draft previews:** Vercel previews read draft programmes, partners and news (`STRAPI_DRAFTS`). Saving a draft does not rebuild a preview; redeploy it.
+- **Gotcha:** Strapi's Public role can read drafts with `?status=draft`, and published entries in full. The page text and exact dates of upcoming programmes were therefore emptied; the text is in `backend/backups/`.
+- **Gotcha:** `seedMarqueePartners` in `backend/src/index.ts` recreated "U.S. Embassy Suva" at every Strapi start. It now names the kept entry, "US Embassy Suva".
 
 ## Rollout order
-1. Strapi fields to `main` on their own; wait for Strapi Cloud.
-2. `node backend/apply-programmes-2027.js --dry-run`, then without the flag, against production with a fresh token. It writes drafts only.
-3. Push the branch, share the preview, get approval.
-4. Merge the frontend. Publish in the admin: partners first, then programmes, then Partners Page ("Become a partner" text).
-5. `--remove-duplicate` deletes the unused "U.S. Embassy Suva" (live straight away).
+1. Strapi fields to `main`; wait for Strapi Cloud.
+2. `node backend/apply-our-work-v2.js` (drafts), push the branch, share the preview, get approval.
+3. Merge to `main`; wait for Vercel and Strapi Cloud. The workshop pages need the new site code before their new names are published, or their addresses break.
+4. `node backend/apply-our-work-v2.js --publish`: publishes in the right order and deletes the duplicate US Embassy entry. Then delete the API token.
+
+## Decisions
+- Community Empowerment deleted (user, 2026-12-29). JAAK keeps the placeholder logo for now (user, 2026-12-29).
+- Caritas, Kiribati National Library and the Ministry of Environment agreed to be named (user, 2026-12-29).
+- Photos 5 and 6 stay out of Git (public repo).
 
 ## Waiting for
-- Logos: the Trust and JAAK go live with the placeholder (user, 2026-12-29); add the real ones in Strapi later. Programme 3 must not go live without the Trust's name.
-- The pictures `partners-layout-desktop.png` and `partners-layout-phone.png`: the wall was built from the reference code only.
+- Whether the Traditional Ecological Knowledge card must name its funder. It and the Trust stay as drafts.
+- The American Space end date (June 2028); its page is unchanged until then.
+- Workshop dates: the news story gives 7 and 8 July (faith-based) and 30 and 31 July (community-based); the programme pages say 2 and 3 July, and July.
 
 ---
 

@@ -50,3 +50,10 @@ export function programmeHasPartner(programme: ProgrammeData, partnerDocumentId:
     programme.partners.some((partner) => partner.documentId === partnerDocumentId)
   );
 }
+
+/** Funder names for cards, without a trailing abbreviation such as "(JAAK)". */
+export const funderNames = (programme: ProgrammeData): string =>
+  programmePartners(programme)
+    .filter((partner) => partner.role === 'funder')
+    .map((partner) => partner.name.replace(/\s*\([^)]*\)$/, ''))
+    .join(', ');

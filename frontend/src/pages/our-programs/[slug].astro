@@ -6,7 +6,13 @@ import { getCollection } from 'astro:content';
 import { marked } from 'marked';
 import { STRAPI_URL } from 'astro:env/server';
 import { STRAPI_LOCALES, resolveLang, type Lang } from '@/lib/i18n';
-import { statusLabel, statusPillClass, type ProgrammeStatus } from '@/lib/programme-status';
+import {
+  isUpcoming,
+  statusLabel,
+  statusPillClass,
+  type ProgrammeStatus,
+} from '@/lib/programme-status';
+import { componentsOf, programmeHref } from '@/lib/programmes';
 import { programmePartners, ROLE_GROUP_LABELS } from '@/lib/programme-partners';
 import { programmeSummary } from '@/lib/programme-summary';
 import { withDrafts } from '@/lib/strapi-drafts';
@@ -35,7 +41,11 @@ const lang = resolveLang(Astro.url.searchParams.get('lang'));
 
 const projects = await getCollection('projects');
 const project = projects.find((entry) => entry.data.slug === slug);
-if (!project) return new Response(null, { status: 404 });
+if (!project || isUpcoming(project.data.project_status)) return new Response(null, { status: 404 });
+// A completed programme with components is shown in full on the Our Work page
+if (project.data.project_status === 'completed' && componentsOf(project, projects).length > 0) {
+  return Astro.redirect(programmeHref(project, projects) ?? '/our-programs');
+}
 
 const fetchLocalized = async (locale: string): Promise<LocalizedProject | null> => {
   try {
@@ -53,6 +63,8 @@ const fetchLocalized = async (locale: string): Promise<LocalizedProject | null> 
 let localized = await fetchLocalized(STRAPI_LOCALES[lang]);
 // fall back to English when the requested translation doesn't exist
 if (!localized && lang !== 'en') localized = await fetchLocalized(STRAPI_LOCALES.en);
+// The status can change before the site is rebuilt
+if (isUpcoming(localized?.project_status)) return new Response(null, { status: 404 });
 
 // relations and media are shared across locales — keep them from the build-time
 // collection entry; only the localized text fields come from the runtime fetch

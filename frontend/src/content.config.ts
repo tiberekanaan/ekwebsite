@@ -225,6 +225,8 @@ const projects = defineCollection({
         'populate[activities]=true',
         'populate[testimonials]=true',
         'populate[partner_links][populate][partner]=true',
+        'populate[component_of]=true',
+        'populate[funding_periods]=true',
       ].join('&');
     let entries: (StrapiEntry & { title: string; slug?: string | null })[];
     try {
@@ -258,6 +260,13 @@ const projects = defineCollection({
     next_steps: z.string().nullable().optional(),
     location: z.string().nullable().optional(),
     dates: z.string().nullable().optional(),
+    year: z.string().nullable().optional(),
+    funding_note: z.string().nullable().optional(),
+    funding_periods: z.array(z.object({ label: z.string() })).default([]),
+    show_funder_when_upcoming: z.boolean().nullable().optional(),
+    // Set on a component: the programme it belongs to
+    component_of: projectRef.nullable().optional(),
+    component_name: z.string().nullable().optional(),
     metrics: z.string().nullable().optional(),
     partners: z.array(partnerRef).default([]),
     partner_links: z.array(programmePartnerLink).default([]),
@@ -315,7 +324,7 @@ const testimonials = defineCollection({
 const news = defineCollection({
   loader: async () => {
     const entries = await softFetchStrapi<StrapiEntry & { title: string; slug?: string | null }>(
-      '/api/news-updates?populate=*',
+      withDrafts('/api/news-updates?populate=*'),
     );
     // Entries created before the uid field existed carry no slug — derive one
     // from the title, as the programmes loader does.

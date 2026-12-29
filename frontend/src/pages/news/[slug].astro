@@ -5,6 +5,7 @@ import LanguageToggle from '@/components/empower/LanguageToggle.astro';
 import { marked } from 'marked';
 import { getCollection } from 'astro:content';
 import { STRAPI_URL } from 'astro:env/server';
+import { withDrafts } from '@/lib/strapi-drafts';
 import { STRAPI_LOCALES, resolveLang, type Lang } from '@/lib/i18n';
 import { formatNewsDate, newsHref } from '@/lib/news';
 import JsonLd from '@/components/seo/JsonLd.astro';
@@ -43,7 +44,7 @@ if (!entry) {
 const fetchNewsUpdate = async (locale: string): Promise<StrapiNewsUpdate | null> => {
   try {
     const res = await fetch(
-      `${STRAPI_URL}/api/news-updates/${entry.id}?locale=${locale}&populate[photo]=true&populate[localizations]=true`,
+      `${STRAPI_URL}${withDrafts(`/api/news-updates/${entry.id}?locale=${locale}&populate[photo]=true&populate[localizations]=true`)}`,
     );
     if (!res.ok) return null;
     const { data } = (await res.json()) as { data: StrapiNewsUpdate };

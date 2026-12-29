@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import { marked } from 'marked';
 import { STRAPI_URL } from 'astro:env/server';
 import { programmeHasPartner } from '@/lib/programme-partners';
+import { publicProgrammes } from '@/lib/programmes';
 import { withDrafts } from '@/lib/strapi-drafts';
 import { absoluteUrl } from '@/lib/strapi-image';
 // Fallback photo when no image is uploaded to the Partners Page single type —
@@ -60,7 +61,7 @@ const partners = (await getCollection('partners')).sort((a, b) =>
 
 // Programme links resolved from the programme side so partners attached only
 // through the role-carrying partner_links component are counted too.
-const allProjects = await getCollection('projects');
+const allProjects = publicProgrammes(await getCollection('projects'));
 const projectIds = new Set(
   allProjects
     .filter((project) => partners.some((p) => programmeHasPartner(project.data, p.id)))

@@ -4,6 +4,7 @@ import PageHeader from '@/components/PageHeader.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { partnerLogoSrc } from '@/lib/partner-logo';
 import { programmeHasPartner } from '@/lib/programme-partners';
+import { programmeHref, publicProgrammes } from '@/lib/programmes';
 import { programmeSummary } from '@/lib/programme-summary';
 
 export async function getStaticPaths() {
@@ -24,7 +25,7 @@ const { name, logo, website_url } = partner.data;
 // Resolved from the programme side so partners attached only through the
 // role-carrying partner_links component are covered too.
 const allProjects = await getCollection('projects');
-const linked = allProjects.filter((p) => programmeHasPartner(p.data, partner.id));
+const linked = publicProgrammes(allProjects).filter((p) => programmeHasPartner(p.data, partner.id));
 ---
 
 <Layout title={name} description={`${name} — Empower Kiribati partner`} floatingHeader>
@@ -68,7 +69,7 @@ const linked = allProjects.filter((p) => programmeHasPartner(p.data, partner.id)
               <li class="relative rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-teal-300">
                 <h3 class="text-lg font-bold text-slate-900">
                   <a
-                    href={`/our-programs/${project.data.slug}`}
+                    href={programmeHref(project, allProjects)}
                     class="transition-colors hover:text-teal-700 after:absolute after:inset-0 after:content-['']"
                   >
                     {project.data.title}
