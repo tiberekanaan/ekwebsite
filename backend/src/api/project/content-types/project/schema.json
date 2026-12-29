@@ -90,6 +90,22 @@
         }
       }
     },
+    "year": {
+      "type": "string"
+    },
+    "funding_note": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "funding_periods": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.funding-period"
+    },
     "metrics": {
       "type": "richtext",
       "pluginOptions": {
@@ -108,6 +124,23 @@
       "type": "component",
       "repeatable": true,
       "component": "shared.programme-partner"
+    },
+    "show_funder_when_upcoming": {
+      "type": "boolean",
+      "default": false
+    },
+    "component_of": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::project.project"
+    },
+    "component_name": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
     },
     "strategy": {
       "type": "relation",

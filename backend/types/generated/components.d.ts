@@ -320,6 +320,18 @@ export interface SharedChallengeStep extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedFundingPeriod extends Struct.ComponentSchema {
+  collectionName: 'components_shared_funding_periods';
+  info: {
+    description: 'One funding period of a renewed programme, such as 2026\u201327. The last one listed is highlighted.';
+    displayName: 'Funding Period';
+    icon: 'calendar';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedFutureStat extends Struct.ComponentSchema {
   collectionName: 'components_shared_future_stats';
   info: {
@@ -513,6 +525,7 @@ declare module '@strapi/strapi' {
       'shared.area-item': SharedAreaItem;
       'shared.challenge-item': SharedChallengeItem;
       'shared.challenge-step': SharedChallengeStep;
+      'shared.funding-period': SharedFundingPeriod;
       'shared.future-stat': SharedFutureStat;
       'shared.impact-metric': SharedImpactMetric;
       'shared.link': SharedLink;
