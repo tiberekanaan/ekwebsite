@@ -7,7 +7,6 @@ export interface SiteConfig {
   ogImage: string;
   author: string;
   email: string;
-  phone?: string;
   address?: {
     street: string;
     city: string;
@@ -61,7 +60,6 @@ const siteConfig: SiteConfig = {
   ogImage: '/og-default.png',
   author: 'Empower Kiribati',
   email: 'external-affairs@empower.org.ki',
-  phone: '+686 7300 5227',
   address: {
     street: 'Te Kimatore CS Compound',
     city: 'Bikenibeu, South Tarawa',
