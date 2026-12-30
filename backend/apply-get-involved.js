@@ -1,5 +1,8 @@
 /**
- * Puts the approved Get involved copy (frontend/src/data/get-involved-copy.json)
+ * Ran against production 2026-12-30. Running it again would undo later edits to
+ * these texts in the Strapi admin.
+ *
+ * Puts the approved Get involved copy (get-involved-copy.json)
  * into Strapi: Homepage, Global, About (basic-page) and Partners page.
  *
  * Without a flag it only lists what would change. About has no drafts, so every
@@ -13,7 +16,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const copy = require("../frontend/src/data/get-involved-copy.json");
+const copy = require("./get-involved-copy.json");
 
 const STRAPI_URL = process.env.STRAPI_URL || "http://localhost:1337";
 const TOKEN = process.env.STRAPI_API_TOKEN;

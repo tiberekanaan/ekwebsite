@@ -8,7 +8,6 @@ import { marked } from 'marked';
 import { STRAPI_URL } from 'astro:env/server';
 import { programmeHasPartner } from '@/lib/programme-partners';
 import { publicProgrammes } from '@/lib/programmes';
-import { withPendingFields } from '@/lib/pending-copy';
 import { withDrafts } from '@/lib/strapi-drafts';
 import { absoluteUrl } from '@/lib/strapi-image';
 // Shown when no image is uploaded to the Partners Page single type.
@@ -33,7 +32,7 @@ let page: PartnersPage | null = null;
 
 if (res.ok) {
   const { data } = (await res.json()) as { data: PartnersPage | null };
-  page = withPendingFields('partnersPage', data);
+  page = data;
 } else if (res.status !== 403 && res.status !== 404) {
   throw new Error(`Strapi /api/partners-page → ${res.status} ${res.statusText}`);
 } else {

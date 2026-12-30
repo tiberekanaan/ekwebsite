@@ -5,7 +5,6 @@ import { fetchChallengeCycle } from '@/lib/challenge';
 import { Image } from 'astro:assets';
 import { marked } from 'marked';
 import { STRAPI_URL } from 'astro:env/server';
-import { withPendingFields } from '@/lib/pending-copy';
 import photoStory1 from '@/assets/images/community/about-team-four.jpg';
 import photoStory2 from '@/assets/images/community/about-handicrafts.jpg';
 
@@ -20,7 +19,7 @@ let page: BasicPage | null = null;
 
 if (res.ok) {
   const { data } = (await res.json()) as { data: BasicPage | null };
-  page = withPendingFields('basicPage', data);
+  page = data;
 } else if (res.status !== 403 && res.status !== 404) {
   throw new Error(`Strapi /api/basic-page → ${res.status} ${res.statusText}`);
 } else {
