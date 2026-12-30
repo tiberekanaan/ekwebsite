@@ -641,6 +641,8 @@ The Meta Pixel bullet must go live no later than the Pixel. If the Pixel slips, 
 
 ## History
 
+- 2026-12-30 — **New About photos** (branch `feature/about-team-handicrafts`). The whole team (`about-team-four.jpg`) and two women with shell handicrafts (`about-handicrafts.jpg`) replace the earlier pair, stacked in wide frames because tall ones cut people out. The user confirmed consent. `about-team.jpg` and `about-canoes.jpg` are now unused.
+
 - 2026-12-30 — **Real photos on About and Our Partners** (branch `feature/about-partners-photos`). Team and canoe photos (`about-team.jpg`, `about-canoes.jpg`) on About, clean-up photo (`partners-cleanup.jpg`) on Our Partners, used while Strapi has no image for that page. The user confirmed the people shown are happy to appear. The `impact-engagement-*` placeholders are now unused.
 
 - 2026-12-30 — **Personal phone number removed** (branch `fix/remove-footer-phone`). Gone from the footer, the Organization structured data and the two Strapi seed scripts. The Global `phone` field stays in Strapi, empty and unrendered.

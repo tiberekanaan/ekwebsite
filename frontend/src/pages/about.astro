@@ -5,8 +5,8 @@ import { fetchChallengeCycle } from '@/lib/challenge';
 import { Image } from 'astro:assets';
 import { marked } from 'marked';
 import { STRAPI_URL } from 'astro:env/server';
-import photoStory1 from '@/assets/images/community/about-team.jpg';
-import photoStory2 from '@/assets/images/community/about-canoes.jpg';
+import photoStory1 from '@/assets/images/community/about-team-four.jpg';
+import photoStory2 from '@/assets/images/community/about-handicrafts.jpg';
 
 type BasicPage = {
   documentId: string;
@@ -176,21 +176,21 @@ const arrowRight = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
             />
           </div>
 
-          {/* Offset photo pair — moments from the work itself. */}
-          <div class="grid grid-cols-2 gap-4 lg:sticky lg:top-28" data-reveal data-reveal-delay="150">
+          {/* Offset photo pair: the team, then the people we work with. */}
+          <div class="grid gap-4 lg:sticky lg:top-28" data-reveal data-reveal-delay="150">
             <Image
               src={photoStory1}
-              alt="Two Empower Kiribati team members in blue team shirts"
-              widths={[400, 800]}
-              sizes="(min-width: 1024px) 240px, 45vw"
-              class="aspect-[3/4] w-full rounded-2xl object-cover shadow-[0_18px_44px_rgba(15,50,58,0.18)] ring-1 ring-ek-700/10"
+              alt="Four Empower Kiribati team members in blue team shirts under a tree"
+              widths={[400, 800, 1200]}
+              sizes="(min-width: 1024px) 500px, 90vw"
+              class="aspect-[4/3] w-full rounded-2xl object-cover shadow-[0_18px_44px_rgba(15,50,58,0.18)] ring-1 ring-ek-700/10"
             />
             <Image
               src={photoStory2}
-              alt="A man standing beside outrigger canoes on the shore at sunset"
-              widths={[400, 800]}
-              sizes="(min-width: 1024px) 240px, 45vw"
-              class="mt-10 aspect-[3/4] w-full rounded-2xl object-cover shadow-[0_18px_44px_rgba(15,50,58,0.18)] ring-1 ring-ek-700/10"
+              alt="Two women talking at a stall of shell handicrafts, one holding a piece with the Kiribati flag"
+              widths={[400, 800, 1200]}
+              sizes="(min-width: 1024px) 420px, 80vw"
+              class="ml-auto aspect-[3/2] w-[85%] rounded-2xl object-cover shadow-[0_18px_44px_rgba(15,50,58,0.18)] ring-1 ring-ek-700/10"
             />
           </div>
         </div>
