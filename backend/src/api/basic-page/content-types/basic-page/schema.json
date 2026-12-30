@@ -8,7 +8,7 @@
     "description": "Static informational pages such as About Us or Terms of Service."
   },
   "options": {
-    "draftAndPublish": false
+    "draftAndPublish": true
   },
   "pluginOptions": {},
   "attributes": {

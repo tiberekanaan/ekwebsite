@@ -1,6 +1,25 @@
 # Current Feature
 
-**Feature:** About page refinements: two panels, black Digital Kiribati text, "Our values"
+**Feature:** Drafts for the About entry, so that saving it rebuilds the site
+
+## Status
+- 🚧 On branch `fix/about-drafts`, waiting for approval. Not merged.
+
+## What it is
+- **Problem:** the Strapi webhook rebuilds the site on `entry.publish`, `entry.unpublish` and `entry.delete`. The About entry (`basic-page`) had drafts off, so a save sent only `entry.update` and the live page kept the old text.
+- **Fix:** `draftAndPublish` is on for `basic-page`. Strapi keeps the published version and copies it as a draft when it restarts.
+- **From then on:** editors press Publish on About, like the other pages. Saving a draft no longer changes the live content.
+
+## After the merge
+- When Strapi Cloud has redeployed, check that `/api/basic-page` still returns the published text.
+- Publish About once and check that a Vercel rebuild starts.
+
+## Open
+- `activity` and `tag` also have drafts off, so changes to them wait for the next rebuild.
+
+---
+
+**Previous:** About page refinements: two panels, black Digital Kiribati text, "Our values"
 
 ## Status
 - ✅ Completed 2026-12-30 on branch `feature/about-refinements`, merged ff to `main` and pushed.
@@ -16,7 +35,6 @@
 - **Strapi:** the old mission, vision and "How we're different" text was removed from the `basic-page` entry on 2026-12-30, after the merge. It now holds only the title and the Digital Kiribati story. The old entry is in `backend/backups/about-trim-*.json` (not in Git). Saving that entry changes the live site at once.
 
 ## Open
-- The save in Strapi at 20:58 UTC on 2026-12-30 had not started a Vercel rebuild two minutes later. Check that the next publish does; if not, look at the webhook in the Strapi admin.
 - **To do (user):** delete the Strapi API token and remove it from `backend/.env`.
 
 ---

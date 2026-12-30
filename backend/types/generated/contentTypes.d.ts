@@ -540,7 +540,7 @@ export interface ApiBasicPageBasicPage extends Struct.SingleTypeSchema {
     singularName: 'basic-page';
   };
   options: {
-    draftAndPublish: false;
+    draftAndPublish: true;
   };
   attributes: {
     content: Schema.Attribute.RichText;
