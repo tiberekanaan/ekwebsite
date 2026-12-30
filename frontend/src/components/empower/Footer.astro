@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logoWhite from '@/assets/branding/empower-logo-white.webp';
-import { telHref, type GlobalSettings } from '@/types/global';
+import type { GlobalSettings } from '@/types/global';
 import { SAFETY_OF_VULNERABLE_PERSONS_URL } from '@/lib/policies';
 
 interface Props {
@@ -92,7 +92,6 @@ const blurb =
   'A Kiribati NGO based in Bikenibeu, South Tarawa. We work on leadership, digital skills and financial confidence in the communities we come from.';
 const contactHeading = global?.footerContactHeading ?? 'Get in touch';
 const email = global?.generalEmail ?? 'external-affairs@empower.org.ki';
-const phone = global?.phone ?? '+686 7300 5227';
 const addressLines = (global?.footerAddress ?? 'Te Kimatore CS Compound\nBikenibeu, South Tarawa')
   .split(/\r?\n/)
   .filter(Boolean);
@@ -244,11 +243,6 @@ const year = new Date().getFullYear();
           <p>
             <a href={`mailto:${email}`} class="transition-colors hover:text-ek-lime-bright">
               {email}
-            </a>
-          </p>
-          <p>
-            <a href={telHref(phone)} class="transition-colors hover:text-ek-lime-bright">
-              {phone}
             </a>
           </p>
           <p>

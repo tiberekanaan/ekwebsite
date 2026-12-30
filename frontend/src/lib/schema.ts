@@ -40,7 +40,6 @@ export function createOrganizationSchema(): WithContext<NGO> {
     description: siteConfig.description,
     foundingDate: '2024-05-06',
     email: siteConfig.email,
-    telephone: siteConfig.phone,
     address: {
       '@type': 'PostalAddress',
       streetAddress: siteConfig.address?.street,

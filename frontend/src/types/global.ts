@@ -45,6 +45,3 @@ export interface ContactDetails {
   officeLine?: string | null;
   utcNote?: string | null;
 }
-
-/** "+686 7300 5227" → "tel:+68673005227" */
-export const telHref = (phone: string) => `tel:${phone.replace(/[^+\d]/g, '')}`;

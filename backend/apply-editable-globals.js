@@ -84,7 +84,6 @@ const CLOSE_NEW = {
 const GLOBAL_SEEDS = {
   generalEmail: "external-affairs@empower.org.ki",
   partnershipEmail: "partnership@empower.org.ki",
-  phone: "+686 7300 5227",
   footerAddress: "Te Kimatore CS Compound\nBikenibeu, South Tarawa",
   officeLine: "Bikenibeu, South Tarawa, Kiribati",
   utcNote:
