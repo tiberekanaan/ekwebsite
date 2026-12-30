@@ -3,7 +3,7 @@
 **Feature:** About page refinements: two panels, black Digital Kiribati text, "Our values"
 
 ## Status
-- 🚧 On branch `feature/about-refinements`, waiting for the user to check the preview. Not merged.
+- ✅ Completed 2026-12-30 on branch `feature/about-refinements`, merged ff to `main` and pushed.
 - Source: `about-page-refinements-brief.md`, then `about-page-final-touches-brief.md` (user, 2026-12-30). All copy is approved: use it verbatim.
 
 ## What it is
@@ -16,7 +16,7 @@
 - **Strapi is unchanged.** The `basic-page` entry still holds the mission, vision and "How we're different" text, but nothing shows it. Saving that entry changes the live site at once.
 
 ## Open
-- After the merge: decide whether to remove the unused text from the Strapi entry.
+- Decide whether to remove the unused text from the Strapi entry.
 
 ---
 
