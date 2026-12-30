@@ -165,7 +165,7 @@ Not applicable: an NGO site with no payments. Editorial rule: no donate button.
 Routes:
 
 - `/` - hero, featured programmes, What's new, track record, strategic focus, Why-we-exist teaser, partners, quote, Work with us
-- `/about` - Why we exist (pinned cycle), story, What we stand for, approach, get involved
+- `/about` - Why we exist, How we do it, story, What we stand for, approach, get involved
 - `/our-programs`, `/our-programs/<slug>` - programmes by strategy; detail with partners, delivery record, testimonials
 - `/our-partners`, `/our-partners/<id>`
 - `/news`, `/news/<slug>`; `/blog`, `/blog/<id>`; `/events`, `/events/<id>`

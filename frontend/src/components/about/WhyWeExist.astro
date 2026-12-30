@@ -1,0 +1,112 @@
+---
+// Approved copy: keep the wording and the order. The homepage links to
+// #why-we-exist. No scroll reveals here, so the text never depends on JavaScript.
+const BOXES = [
+  {
+    heading: 'Leaders who serve',
+    body: 'We cultivate leaders who can bring people together and guide their communities, grounded in the faith and values that I-Kiribati life is built on.',
+    colours: 'bg-[#0f3f47] [&_svg]:text-[#c3dd4f]',
+    icon: '<circle cx="30" cy="16" r="8"/><path d="M16 50C16 36 22 31 30 31s14 5 14 19"/><circle cx="10" cy="26" r="5"/><path d="M3 46c0-7 2-10 7-10"/><circle cx="50" cy="26" r="5"/><path d="M57 46c0-7-2-10-7-10"/>',
+  },
+  {
+    heading: 'Families that thrive',
+    body: 'We help families manage what they have with confidence, and support parents to raise children who can go further than they did.',
+    colours: 'bg-[#23727a] [&_svg]:text-[#dcef8c]',
+    icon: '<path d="M5 28 30 6l25 22"/><path d="M12 24v30h36V24"/><path d="M30 46c-8-6-10-9-10-13 0-6 7-7 10-2 3-5 10-4 10 2 0 4-2 7-10 13Z"/>',
+  },
+  {
+    heading: 'Skills for a changing world',
+    body: "We help people use digital tools to find opportunities and stay safe, and we encourage young people into STEM (science, technology, engineering and mathematics) so that more of Kiribati's solutions are designed here.",
+    colours: 'bg-[#566a12] [&_svg]:text-[#e6f3a6]',
+    icon: '<rect x="6" y="8" width="48" height="32" rx="5"/><path d="M20 52h20M30 40v12"/><path d="m24 18-7 6 7 6M36 18l7 6-7 6"/>',
+  },
+];
+---
+
+<section id="why-we-exist" class="bg-white py-24">
+  <div class="mx-auto w-full max-w-6xl px-7">
+    <p class="mb-4 text-lg font-semibold text-ek-600">Why we exist</p>
+    <h2
+      class="mb-5 max-w-[960px] bg-gradient-to-r from-ek-800 to-ek-500 bg-clip-text pb-1 font-serif text-[2.1rem] font-bold leading-[1.15] text-transparent sm:text-[3rem]"
+    >
+      To equip people to confront the challenges they face, build resilience and thrive in a changing world.
+    </h2>
+    <span
+      class="block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500"
+      aria-hidden="true"></span>
+
+    <div class="mt-9 grid gap-x-16 gap-y-5 text-lg leading-relaxed text-ek-ink lg:grid-cols-2">
+      <p>
+        Kiribati faces challenges that few other countries share. Our islands are small and far apart, and we rely on imported food and fuel, so a crisis on the other side of the world soon reaches our homes. At the same time, the sea is rising, and salt is getting into the groundwater that families depend on for drinking and growing food.
+      </p>
+      <p>
+        We cannot control many of these changes, but we can decide how ready we are to meet them. Families, churches, youth groups and community organisations already hold our communities together, mostly as volunteers, yet few have had the chance to build the skills and systems this now asks of them.
+      </p>
+    </div>
+
+    <p class="mt-9 font-serif text-[25px] font-bold leading-[1.35] text-ek-800 lg:text-[28px]">
+      We believe lasting change will be led by I-Kiribati people. That is why Empower Kiribati exists.
+    </p>
+  </div>
+</section>
+
+<section class="bg-[#eaf5f0] py-20">
+  <div class="mx-auto w-full max-w-6xl px-7">
+    <h2
+      class="mb-8 bg-gradient-to-r from-ek-800 to-ek-500 bg-clip-text pb-1 font-serif text-4xl font-bold leading-[1.15] text-transparent sm:text-5xl"
+    >
+      How we do it
+    </h2>
+
+    <div class="grid gap-5 lg:grid-cols-3">
+      {
+        BOXES.map((box) => (
+          <div class:list={['rounded-3xl px-7 py-8 text-white', box.colours]}>
+            <svg
+              class="h-[60px] w-[60px]"
+              viewBox="0 0 60 60"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={box.icon}
+            />
+            <h3 class="mt-4 font-serif text-[1.75rem] font-bold leading-[1.2] text-white">{box.heading}</h3>
+            <p class="mt-4 text-[1.0625rem] leading-relaxed">{box.body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-5 flex flex-col items-start gap-x-12 gap-y-6 rounded-3xl border-[3px] border-[#0f3f47] bg-white px-7 py-8 md:flex-row md:items-center"
+    >
+      <svg
+        class="h-[84px] w-[132px] shrink-0"
+        viewBox="0 0 132 84"
+        fill="none"
+        stroke-width="5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          class="stroke-[#23727a]"
+          d="M34 8C22 26 12 38 12 52c0 14 10 24 22 24s22-10 22-24C56 38 46 26 34 8Z"></path>
+        <g class="stroke-ek-olive">
+          <circle cx="98" cy="42" r="14"></circle>
+          <path
+            d="M98 12v6M98 66v6M68 42h6M122 42h6M77 21l4 4M115 59l4 4M119 21l-4 4M81 59l-4 4"></path>
+        </g>
+      </svg>
+      <div>
+        <h3 class="font-serif text-[1.75rem] font-bold leading-[1.2] text-ek-800">Solutions with communities</h3>
+        <p class="mt-2.5 text-[1.0625rem] leading-relaxed text-ek-ink">
+          We work with communities and partners on practical needs, drawing on the leaders, families and skills we help to grow, so that solutions are locally led and last.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

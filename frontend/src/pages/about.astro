@@ -1,7 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import ChallengeCycleBlock from '@/components/blocks/ChallengeCycleBlock.astro';
-import { fetchChallengeCycle } from '@/lib/challenge';
+import WhyWeExist from '@/components/about/WhyWeExist.astro';
 import { Image } from 'astro:assets';
 import { marked } from 'marked';
 import { STRAPI_URL } from 'astro:env/server';
@@ -29,7 +28,6 @@ if (res.ok) {
 }
 
 const title = page?.title ?? 'About';
-const challenge = await fetchChallengeCycle();
 const md = page?.content ?? '';
 
 // Split richtext by `## ` H2 headings so each section gets its own visual treatment.
@@ -152,15 +150,12 @@ const arrowRight = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
     </div>
   </section>
 
-  {/* Why we exist — the Challenge cycle, moved here from the homepage (which
-       keeps a short teaser linking to this anchor). Copy is the homepage's
-       blocks.challenge-cycle entry. */}
-  <ChallengeCycleBlock block={challenge} anchorId="why-we-exist" />
+  <WhyWeExist />
 
   {/* Origin narrative — magazine column with drop cap + offset photo pair */}
   {
     originHtml && (
-      <section class="border-t border-ek-700/10 bg-white py-24">
+      <section class="bg-white py-24">
         <div class="mx-auto grid w-full max-w-6xl items-start gap-x-14 gap-y-12 px-7 lg:grid-cols-[1.1fr_0.9fr]">
           <div data-reveal>
             <h2 class="mb-4 bg-gradient-to-r from-ek-800 to-ek-500 bg-clip-text font-serif text-4xl font-bold leading-[1.08] text-transparent sm:text-5xl">
@@ -327,43 +322,33 @@ const arrowRight = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
   {/* Closing CTA — dark band */}
   <section class="bg-gradient-to-b from-ek-900 to-ek-800 py-24 text-white">
     <div class="mx-auto w-full max-w-6xl px-7">
-      <div class="max-w-[640px]" data-reveal>
+      <div class="max-w-[720px]">
         <h2
-          class="mb-4 bg-gradient-to-r from-white to-ek-lime-bright bg-clip-text font-serif text-4xl font-bold leading-[1.08] text-transparent sm:text-5xl"
+          class="mb-2 bg-gradient-to-r from-white to-ek-lime-bright bg-clip-text pb-2 font-serif text-4xl font-bold leading-[1.08] text-transparent sm:text-5xl"
         >
-          Get involved
+          Kiribati will be changed by <span class="whitespace-nowrap">I-Kiribati</span> people.
         </h2>
         <span
           class="mb-5 block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500"
           aria-hidden="true"></span>
         <p class="text-lg text-[#b9cdc8]">
-          Change in Kiribati will be made by the people who live here, and there is room in this work for you. Bring us a problem your community is facing, come to a session, give some of your time or share what you know, and we will help you find where you fit.
+          Our values guide how we work, and our work is open to everyone. Whether you lead a group, want to learn or have a skill to share, there is a place for you.
         </p>
       </div>
-      <div
-        class="mt-12 flex flex-wrap items-center justify-between gap-[30px] border-t border-ek-lime/20 pt-10"
-        data-reveal
-      >
-        <p
-          class="max-w-[18em] bg-gradient-to-r from-white to-ek-lime-bright bg-clip-text font-condensed text-2xl font-semibold uppercase leading-[1.1] text-transparent sm:text-3xl"
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a
+          href="/get-involved"
+          class="inline-flex items-center gap-2 rounded-full bg-ek-lime px-[22px] py-3 font-condensed text-[0.92rem] font-semibold uppercase tracking-[0.06em] text-ek-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-ek-lime-bright hover:shadow-[0_8px_22px_rgba(174,203,58,0.3)] focus-visible:outline-ek-lime-bright"
         >
-          It starts with a conversation.
-        </p>
-        <div class="flex flex-wrap items-center gap-4">
-          <a
-            href="/get-involved"
-            class="inline-flex items-center gap-2 rounded-full bg-ek-lime px-[22px] py-3 font-condensed text-[0.92rem] font-semibold uppercase tracking-[0.06em] text-ek-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-ek-lime-bright hover:shadow-[0_8px_22px_rgba(174,203,58,0.3)] focus-visible:outline-ek-lime-bright"
-          >
-            Get involved
-            <span set:html={arrowRight} />
-          </a>
-          <a
-            href="/our-programs"
-            class="inline-flex items-center gap-2 rounded-full border-[1.5px] border-white/35 px-[22px] py-3 font-condensed text-[0.92rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:border-ek-lime-bright hover:text-ek-lime-bright focus-visible:outline-ek-lime-bright"
-          >
-            See our work
-          </a>
-        </div>
+          Get involved
+          <span set:html={arrowRight} />
+        </a>
+        <a
+          href="/our-programs"
+          class="inline-flex items-center gap-2 rounded-full border-[1.5px] border-white/35 px-[22px] py-3 font-condensed text-[0.92rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:border-ek-lime-bright hover:text-ek-lime-bright focus-visible:outline-ek-lime-bright"
+        >
+          See our work
+        </a>
       </div>
     </div>
   </section>

@@ -4,7 +4,6 @@ import Layout from '@/layouts/Layout.astro';
 
 // Block components (dynamic-zone driven)
 import HeroBlock, { type HeroBlockData } from '@/components/blocks/HeroBlock.astro';
-import type { ChallengeCycleBlockData } from '@/components/blocks/ChallengeCycleBlock.astro';
 import WhatWeDoBlock, { type WhatWeDoBlockData } from '@/components/blocks/WhatWeDoBlock.astro';
 import ProgrammesBlock, { type ProgrammesBlockData } from '@/components/blocks/ProgrammesBlock.astro';
 import CloseBlock, { type CloseBlockData } from '@/components/blocks/CloseBlock.astro';
@@ -34,8 +33,7 @@ type Block =
   | ({ __component: 'blocks.future' } & FutureBlockData)
   | ({ __component: 'blocks.partners' } & PartnersBlockData)
   | ({ __component: 'blocks.partner-marquee' } & PartnerMarqueeBlockData)
-  | ({ __component: 'blocks.news' } & NewsBlockData)
-  | ({ __component: 'blocks.challenge-cycle' } & ChallengeCycleBlockData);
+  | ({ __component: 'blocks.news' } & NewsBlockData);
 
 // Explicitly populate the dynamic zone, its nested components, relations and media.
 const POPULATE_LEGACY = [
@@ -59,7 +57,6 @@ const POPULATE_LEGACY = [
 const POPULATE = [
   POPULATE_LEGACY,
   'populate[blocks][on][blocks.news][populate]=*',
-  'populate[blocks][on][blocks.challenge-cycle][populate]=*',
 ].join('&');
 
 interface HomepageSeo {
@@ -86,8 +83,8 @@ try {
 // The section order is fixed here, not by the CMS dynamic zone: each stored
 // block supplies its copy, and admin drag-reordering has no effect. Order:
 // Hero → Featured projects → What's new → Track record → Strategic focus →
-// Why-we-exist teaser → partners → pull quote → Work with us. The full
-// Challenge cycle lives on /about#why-we-exist; the teaser reads its copy.
+// Why-we-exist teaser → partners → pull quote → Work with us. The teaser's
+// copy is in code; the stored blocks.challenge-cycle entry is no longer used.
 const take = <C extends Block['__component']>(component: C) => {
   const idx = blocks.findIndex((b) => b.__component === component);
   return (idx > -1 ? blocks.splice(idx, 1)[0] : {}) as Extract<Block, { __component: C }>;
@@ -97,7 +94,6 @@ const programmes = take('blocks.programmes');
 const news = take('blocks.news');
 const impact = take('blocks.impact');
 const whatWeDo = take('blocks.what-we-do');
-const challenge: ChallengeCycleBlockData = take('blocks.challenge-cycle');
 const marquee = take('blocks.partner-marquee');
 // Testimonials hidden for now: spliced out of the zone so the entry never renders.
 take('blocks.testimonials');
@@ -121,7 +117,7 @@ const legacy = blocks;
   <NewsBlock block={news} />
   <ImpactBlock block={impact} />
   <WhatWeDoBlock block={whatWeDo} />
-  <WhyWeExistBlock block={challenge} />
+  <WhyWeExistBlock />
   <PartnerMarqueeBlock block={marquee} />
   {
     legacy.map((block) => {

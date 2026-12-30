@@ -1,6 +1,23 @@
 # Current Feature
 
-**Feature:** Get involved: invite visitors to take part instead of asking for funding
+**Feature:** Why we exist: replaces the nine-step challenge sequence on About and Home
+
+## Status
+- 🚧 On branch `feature/why-we-exist`, waiting for approval on the preview. Not merged.
+- Source: `why-we-exist-implementation-brief.md` (user, 2026-12-30). About copy is approved: use it verbatim. The Home version is for the user to confirm on the preview.
+
+## What it is
+- **About:** `components/about/WhyWeExist.astro` holds "Why we exist" (`#why-we-exist`) and "How we do it", under the hero. The page's one closing section is "Kiribati will be changed by I-Kiribati people."
+- **Home:** `WhyWeExistBlock.astro` keeps its layout with new copy.
+- The copy is in code, with no scroll reveals. `ChallengeCycleBlock.astro` and `lib/challenge.ts` are deleted.
+- **Strapi is unchanged.** The Homepage `blocks.challenge-cycle` entry still holds the old text, but nothing shows it.
+
+## Open
+- After approval: decide whether to remove the unused Challenge entry in Strapi.
+
+---
+
+**Previous:** Get involved: invite visitors to take part instead of asking for funding
 
 ## Status
 - ✅ Completed 2026-12-30 on branch `feature/get-involved`, merged ff to `main` (`01ebd19`) and pushed. `apply-get-involved.js --publish` ran the same day; all checks passed on the live site.
