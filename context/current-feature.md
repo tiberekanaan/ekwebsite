@@ -65,6 +65,7 @@
 - Stays on its branch and Vercel preview until the final text, numbers and photos are in. Nothing links to it before then. Remove every `<Confirm>` marker (and `Confirm.astro`) before launch.
 - **Deploy order:** the backend fields were pushed to `main` first, on their own (2026-12-28); the form fails until Strapi Cloud has deployed them.
 - The "as of" month comes from the homepage impact entry's `voyageEnd` in Strapi: change "Today" to a month (**still open**; only `/partner-with-us` shows it). The four figures are confirmed.
+- Hero photo added 2026-12-30: `partner-hero-maneaba.jpg`, cropped so no child's face and no old-name banner shows. Keep any new crop to that rule (public repo).
 - Results cards are listed in `PartnerResults.astro` (`CARDS`); photo, link and funder come from the programme entry.
 
 ## Goal
