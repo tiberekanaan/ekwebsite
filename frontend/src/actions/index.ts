@@ -10,7 +10,7 @@ import {
 
 // Resend only sends from a verified domain: empower.org.ki must be verified there.
 const NOTIFY_FROM = 'Empower Kiribati website <website@empower.org.ki>';
-const NOTIFY_TO = 'external-affairs@empower.org.ki';
+const NOTIFY_TO = 'inquiry@empower.org.ki';
 
 async function sendNotificationEmail(input: {
   name: string;

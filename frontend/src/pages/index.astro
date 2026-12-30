@@ -1,6 +1,7 @@
 ---
 import { STRAPI_URL } from 'astro:env/server';
 import Layout from '@/layouts/Layout.astro';
+import { withPendingHomepage } from '@/lib/pending-copy';
 
 // Block components (dynamic-zone driven)
 import HeroBlock, { type HeroBlockData } from '@/components/blocks/HeroBlock.astro';
@@ -76,8 +77,9 @@ try {
   if (res.status === 400) res = await fetch(`${STRAPI_URL}/api/homepage?${POPULATE_LEGACY}`);
   if (res.ok) {
     const json = (await res.json()) as { data: ({ blocks?: Block[] } & HomepageSeo) | null };
-    blocks = json.data?.blocks ?? [];
-    seo = { seoTitle: json.data?.seoTitle, seoDescription: json.data?.seoDescription };
+    const data = withPendingHomepage(json.data);
+    blocks = data?.blocks ?? [];
+    seo = { seoTitle: data?.seoTitle, seoDescription: data?.seoDescription };
   }
 } catch {
   // Strapi unreachable — fall back to the default landing below.
@@ -111,7 +113,7 @@ const legacy = blocks;
   title={seo.seoTitle || 'Thriving, resilient futures'}
   description={
     seo.seoDescription ||
-    'Empower Kiribati is a platform for community initiatives. We partner with ministries, funders and community organisations to design, deliver and measure work that cultivates the conditions for a resilient Kiribati.'
+    'Empower Kiribati is a platform for community initiatives. We work with communities, churches, schools and ministries to design, deliver and measure work that cultivates the conditions for a resilient Kiribati.'
   }
   floatingHeader
   includeOrgSchema

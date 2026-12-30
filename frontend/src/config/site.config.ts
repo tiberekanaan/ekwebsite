@@ -51,7 +51,7 @@ export interface SiteConfig {
 const siteConfig: SiteConfig = {
   name: 'Empower Kiribati',
   description:
-    'Empower Kiribati is a platform for community initiatives. We partner with ministries, funders and community organisations to design, deliver and measure work that cultivates the conditions for a resilient Kiribati.',
+    'Empower Kiribati is a platform for community initiatives. We work with communities, churches, schools and ministries to design, deliver and measure work that cultivates the conditions for a resilient Kiribati.',
   // Mirrors astro.config.mjs: never canonicalise to a *.vercel.app host.
   url:
     SITE_URL && !new URL(SITE_URL).hostname.endsWith('.vercel.app')

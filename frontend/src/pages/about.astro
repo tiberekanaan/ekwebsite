@@ -5,6 +5,7 @@ import { fetchChallengeCycle } from '@/lib/challenge';
 import { Image } from 'astro:assets';
 import { marked } from 'marked';
 import { STRAPI_URL } from 'astro:env/server';
+import { withPendingFields } from '@/lib/pending-copy';
 import photoStory1 from '@/assets/images/community/about-team-four.jpg';
 import photoStory2 from '@/assets/images/community/about-handicrafts.jpg';
 
@@ -19,7 +20,7 @@ let page: BasicPage | null = null;
 
 if (res.ok) {
   const { data } = (await res.json()) as { data: BasicPage | null };
-  page = data;
+  page = withPendingFields('basicPage', data);
 } else if (res.status !== 403 && res.status !== 404) {
   throw new Error(`Strapi /api/basic-page → ${res.status} ${res.statusText}`);
 } else {
@@ -142,7 +143,7 @@ const arrowRight = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
       </p>
       <div data-reveal data-reveal-delay="280" class="mt-9 flex flex-wrap items-center gap-3">
         {
-          ['Locally led', 'Climate-aware', 'Partnership-driven'].map((chip) => (
+          ['Locally led', 'Climate-aware', 'Built with communities'].map((chip) => (
             <span class="rounded-full bg-white/10 px-4 py-1.5 font-condensed text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-[#cfe0db] ring-1 ring-white/20 backdrop-blur">
               {chip}
             </span>
@@ -331,14 +332,13 @@ const arrowRight = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
         <h2
           class="mb-4 bg-gradient-to-r from-white to-ek-lime-bright bg-clip-text font-serif text-4xl font-bold leading-[1.08] text-transparent sm:text-5xl"
         >
-          Partner with us — or join the work
+          Get involved
         </h2>
         <span
           class="mb-5 block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500"
           aria-hidden="true"></span>
         <p class="text-lg text-[#b9cdc8]">
-          We're building practical, locally-led solutions across Kiribati. Whether you're a
-          community group, donor, or curious supporter, we'd love to hear from you.
+          Change in Kiribati will be made by the people who live here, and there is room in this work for you. Bring us a problem your community is facing, come to a session, give some of your time or share what you know, and we will help you find where you fit.
         </p>
       </div>
       <div
@@ -348,18 +348,18 @@ const arrowRight = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
         <p
           class="max-w-[18em] bg-gradient-to-r from-white to-ek-lime-bright bg-clip-text font-condensed text-2xl font-semibold uppercase leading-[1.1] text-transparent sm:text-3xl"
         >
-          Together, we can grow a stronger Kiribati.
+          It starts with a conversation.
         </p>
         <div class="flex flex-wrap items-center gap-4">
           <a
-            href="/contact"
+            href="/get-involved"
             class="inline-flex items-center gap-2 rounded-full bg-ek-lime px-[22px] py-3 font-condensed text-[0.92rem] font-semibold uppercase tracking-[0.06em] text-ek-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-ek-lime-bright hover:shadow-[0_8px_22px_rgba(174,203,58,0.3)]"
           >
-            Get in touch
+            Get involved
             <span set:html={arrowRight} />
           </a>
           <a
-            href="/#our-work"
+            href="/our-programs"
             class="inline-flex items-center gap-2 rounded-full border-[1.5px] border-white/35 px-[22px] py-3 font-condensed text-[0.92rem] font-semibold uppercase tracking-[0.06em] text-white transition-colors duration-200 hover:border-ek-lime-bright hover:text-ek-lime-bright"
           >
             See our work

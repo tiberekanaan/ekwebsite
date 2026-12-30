@@ -14,13 +14,13 @@ interface Props {
   logoWhite?: { url: string; alternativeText?: string | null };
   /** Dynamic navbar links from Strapi Global settings; falls back to the hard-coded nav. */
   links?: NavLink[];
-  /** Header CTA pill from Strapi Global settings; falls back to Contact → /contact. */
+  /** Header CTA pill from Strapi Global settings; falls back to Get involved → /get-involved. */
   cta?: NavLink;
 }
 
 const { floating = false, logo, logoWhite: cmsLogoWhite, links, cta } = Astro.props;
 
-const headerCta = cta ?? { label: 'Contact', url: '/contact' };
+const headerCta = cta ?? { label: 'Get involved', url: '/get-involved' };
 
 interface NavItem {
   label: string;

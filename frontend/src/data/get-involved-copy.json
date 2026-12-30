@@ -1,0 +1,55 @@
+{
+  "homepage": {
+    "seoDescription": "Empower Kiribati is a platform for community initiatives. We work with communities, churches, schools and ministries to design, deliver and measure work that cultivates the conditions for a resilient Kiribati.",
+    "blocks": {
+      "blocks.hero": {
+        "description": "Empower Kiribati is a platform for community initiatives. We work with communities, churches, schools and ministries to design, deliver and measure work that cultivates the conditions for a resilient Kiribati.",
+        "secondaryButtonText": "Get involved",
+        "secondaryButtonLink": "/get-involved"
+      },
+      "blocks.news": {
+        "description": "Workshops, sessions and community work, as they happen."
+      },
+      "blocks.partner-marquee": {
+        "intro": "The ministries, embassies and organisations we work alongside."
+      },
+      "blocks.close": {
+        "title": "Be part of work that is *already happening*",
+        "description": "Our work takes place in libraries, classrooms and church halls, and along the shoreline in South Tarawa, and it depends on people who turn up and take part. Whether you lead a group, have a skill to share or are still working out where you fit, there is a way in.",
+        "routes": [
+          {
+            "label": "Community groups, churches and schools",
+            "title": "Bring us to your people",
+            "body": "Tell us what your members are struggling with. If it is something we can help with, we will plan it with you, and if it is not, we will say so."
+          },
+          {
+            "label": "Young people, volunteers and anyone with a skill",
+            "title": "Give your time",
+            "body": "Help at a session or a shoreline clean-up, share something you know well, or ask us about volunteering and internships."
+          },
+          {
+            "label": "Ministries, agencies and organisations",
+            "title": "Work alongside us",
+            "body": "If you are working towards the same things in Kiribati, let us join up. We know the communities here, and we plan, deliver and report properly."
+          }
+        ]
+      }
+    }
+  },
+  "global": {
+    "headerCta": {
+      "label": "Get involved",
+      "url": "/get-involved"
+    }
+  },
+  "basicPage": {
+    "content": "We began in 2024 as **Digital Kiribati**, with one aim: to help people use digital skills and online services for learning, for work and for staying connected between islands.\n\nThe more we listened, the clearer it became that digital skills were only one part of what people were dealing with. Women and young people had few ways into work, education and training did not reach everyone equally, and families were stretching one fortnight's pay over more than it could cover.\n\n**Climate change** presses on all of this, because our atolls rise only a metre or two above the sea, and the land under threat is the same land people live on and plant.\n\nSo we became **Empower Kiribati**. Our work so far has been in South Tarawa, and in 2027 we are taking these conversations to the outer islands, because life there is different and the people who live there should be the ones to describe it.\n\nCommunities know what they need and what has already been tried, and our part is to help turn that knowledge into work that lasts. We do it with community groups, churches, schools and young people, and with the ministries and organisations that share the same aims.\n\nThe work belongs to everyone who takes part in it, whether they come to a workshop, give up a morning to clean a shoreline or bring us a problem nobody has solved yet.\n\n## Our mission\n\nWe foster initiatives that create thriving, resilient futures.\n\n## Our vision\n\nA Kiribati where every person has the opportunity, tools, and support to reach their potential, contribute meaningfully, and live with dignity — even as climate pressures intensify.\n\n## How we’re different\n\nEmpower Kiribati is locally rooted and guided by lived experience. We combine cultural understanding, community trust, and practical delivery—so solutions are designed *with* people, not *for* them. We listen first, co‑design with communities, and strengthen local partners to lead the work.\n\nJust as importantly, we are outcomes‑driven over the long term. We don’t measure success only by what gets delivered today, but by what continues to work months and years later—when ownership is local, capability is strengthened, and progress can be maintained and improved.\n\nIn practice, that looks like:\n\n- **Locally led:** shaped by I‑Kiribati culture, language, and outer‑island realities.\n- **Listen first; co‑design always:** we invest in trust‑building and shared ownership from the outset.\n- **Practical and evidence‑based:** we prioritize approaches that are proven, measurable, and workable across dispersed atolls.\n- **Inclusive by design:** we center people facing the greatest barriers, including women, youth, and outer‑island communities.\n- **Accountable and transparent:** we communicate clearly, track progress, and learn openly.\n- **Built to endure:** we strengthen local partners and systems so benefits continue long after a project ends.\n- **Safety‑first:** we uphold strong safeguarding and a do‑no‑harm approach in everything we do."
+  },
+  "partnersPage": {
+    "intro": "No single organization can meet the scale of challenges facing Kiribati alone — especially across a nation of scattered atolls where resources, services, and opportunities are unevenly distributed. We build partnerships that respect local leadership and bring together government, community groups, churches, schools, diaspora networks, and the private sector so that solutions are coordinated, culturally grounded, and practical to deliver.\n\nEveryone brings something different. Communities bring knowledge of the place and the trust of the people in it, and others bring technical skill, equipment or people to deliver the work. When roles are clear from the start, we avoid doing the same thing twice, and projects are designed with communities rather than handed to them.\n\nWorking together also helps good work outlast a single project, because what one group learns can be picked up and used by the next.",
+    "ctaHeading": "Work alongside us",
+    "ctaText": "Whether you bring deep community roots, a skill, or people who can help deliver, there is a place for you in this work.",
+    "ctaLabel": "Get involved",
+    "ctaUrl": "/get-involved"
+  }
+}

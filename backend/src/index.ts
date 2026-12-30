@@ -65,14 +65,14 @@ const DEFAULT_PARTNERS_PAGE = {
   introHeading: 'No one builds an atoll nation alone',
   intro: [
     'No single organization can meet the scale of challenges facing Kiribati alone — especially across a nation of scattered atolls where resources, services, and opportunities are unevenly distributed. We build partnerships that respect local leadership and bring together government, community groups, churches, schools, diaspora networks, and the private sector so that solutions are coordinated, culturally grounded, and practical to deliver.',
-    'Our approach is to connect strengths: local knowledge and trusted relationships, technical expertise, funding, and delivery capacity. By aligning partners around shared goals and clear roles, we reduce duplication and ensure projects are designed with communities — not simply delivered to them. Strong partnerships also help ideas move from pilot to long-term programs, with the right support systems in place for maintenance, training, and continued learning.',
-    'Partnerships are also how we grow impact beyond a single project. When we collaborate openly, share evidence, and invest in long-term relationships, we can unlock better services, stronger local organizations, and more resilient livelihoods — while ensuring benefits reach women, youth, and outer island communities.',
+    'Everyone brings something different. Communities bring knowledge of the place and the trust of the people in it, and others bring technical skill, equipment or people to deliver the work. When roles are clear from the start, we avoid doing the same thing twice, and projects are designed with communities rather than handed to them.',
+    'Working together also helps good work outlast a single project, because what one group learns can be picked up and used by the next.',
   ].join('\n\n'),
-  ctaHeading: 'Become a partner',
+  ctaHeading: 'Work alongside us',
   ctaText:
-    "Whether you bring funding, expertise, delivery capacity, or deep community roots — there's a place for you in this work. Let's talk about what we can build together.",
-  ctaLabel: 'Start the conversation',
-  ctaUrl: '/contact',
+    'Whether you bring deep community roots, a skill, or people who can help deliver, there is a place for you in this work.',
+  ctaLabel: 'Get involved',
+  ctaUrl: '/get-involved',
 };
 
 async function seedPartnersPage(strapi: Core.Strapi) {

@@ -8,6 +8,7 @@ const STATIC_PAGES = [
   { slug: 'index', title: siteConfig.name, description: siteConfig.description },
   { slug: 'about', title: 'About', description: `Learn more about ${siteConfig.name}` },
   { slug: 'contact', title: 'Contact', description: `Get in touch with ${siteConfig.name}` },
+  { slug: 'get-involved', title: 'Get involved', description: 'Bring us to your community, give your time, join a session or work alongside us in Kiribati.' },
   { slug: 'blog', title: 'Blog', description: `Latest articles and updates from ${siteConfig.name}` },
   { slug: 'components', title: 'Component Library', description: 'UI component showcase' },
 ];

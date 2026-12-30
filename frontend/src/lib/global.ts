@@ -1,4 +1,5 @@
 import { STRAPI_URL } from 'astro:env/server';
+import { withPendingFields } from '@/lib/pending-copy';
 import type { GlobalSettings } from '@/types/global';
 
 // Nested components (footerColumns → links) are not reached by populate=*,
@@ -25,7 +26,7 @@ export async function fetchGlobal(): Promise<GlobalSettings | null> {
       const res = await fetch(`${STRAPI_URL}/api/global?${query}`);
       if (!res.ok) continue;
       const { data } = (await res.json()) as { data: GlobalSettings | null };
-      return data ?? null;
+      return withPendingFields('global', data ?? null);
     } catch {
       // Strapi unreachable — try the next query, then give up.
     }

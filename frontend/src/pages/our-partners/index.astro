@@ -8,6 +8,7 @@ import { marked } from 'marked';
 import { STRAPI_URL } from 'astro:env/server';
 import { programmeHasPartner } from '@/lib/programme-partners';
 import { publicProgrammes } from '@/lib/programmes';
+import { withPendingFields } from '@/lib/pending-copy';
 import { withDrafts } from '@/lib/strapi-drafts';
 import { absoluteUrl } from '@/lib/strapi-image';
 // Shown when no image is uploaded to the Partners Page single type.
@@ -32,7 +33,7 @@ let page: PartnersPage | null = null;
 
 if (res.ok) {
   const { data } = (await res.json()) as { data: PartnersPage | null };
-  page = data;
+  page = withPendingFields('partnersPage', data);
 } else if (res.status !== 403 && res.status !== 404) {
   throw new Error(`Strapi /api/partners-page → ${res.status} ${res.statusText}`);
 } else {
@@ -47,12 +48,12 @@ const description =
   'The organizations, institutions, and community groups building alongside Empower Kiribati.';
 const introHeading = page?.introHeading ?? 'No one builds an atoll nation alone';
 const introHtml = page?.intro ? marked.parse(page.intro) : '';
-const ctaHeading = page?.ctaHeading ?? 'Become a partner';
+const ctaHeading = page?.ctaHeading ?? 'Work alongside us';
 const ctaText =
   page?.ctaText ??
-  'Whether you bring funding, expertise, delivery capacity, or deep community roots, there is a place for you in this work.';
-const ctaLabel = page?.ctaLabel ?? 'Start the conversation';
-const ctaUrl = page?.ctaUrl ?? '/contact';
+  'Whether you bring deep community roots, a skill, or people who can help deliver, there is a place for you in this work.';
+const ctaLabel = page?.ctaLabel ?? 'Get involved';
+const ctaUrl = page?.ctaUrl ?? '/get-involved';
 
 const partners = (await getCollection('partners')).sort((a, b) =>
   a.data.name.localeCompare(b.data.name),

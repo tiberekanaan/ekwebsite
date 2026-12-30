@@ -1,6 +1,33 @@
 # Current Feature
 
-**Feature:** Our Work, version 2: Current and Past programmes, area filters, Upcoming cards; Partners page logo wall
+**Feature:** Get involved: invite visitors to take part instead of asking for funding
+
+## Status
+- 🚧 Built 2026-12-30 on branch `feature/get-involved`, pushed for a Vercel preview, not merged. Waiting for the user's approval.
+- Source: `get-involved-implementation-brief.md` (user, 2026-12-30). Copy is approved: use it verbatim. It replaces the "Work with us" brief.
+
+## What it is
+- New page `/get-involved` (copy in code). Home, About, Our Partners, Contact, News, header and footer point to it or change wording.
+- The three homepage closing cards are links to `/get-involved`, communities first.
+- The footer has a `Contact` link, because the header button no longer goes to the form.
+- Contact form emails go to `inquiry@empower.org.ki`, the address shown on the site (was `external-affairs@`).
+- **Strapi copy is not written yet.** It is in `frontend/src/data/get-involved-copy.json`. Vercel previews show it through `src/lib/pending-copy.ts`; the live site ignores it.
+- **Gotcha:** About (`basic-page`) has no drafts in Strapi. Saving it changes the live site at once.
+
+## Rollout order
+1. User approves the preview.
+2. Merge to `main`; wait until `/get-involved` is live.
+3. `node backend/apply-get-involved.js` to review, then with `--publish`. It backs up first.
+4. Send one test message from `/contact`; confirm it arrives at `inquiry@empower.org.ki`.
+5. Remove `pending-copy.ts` and its uses.
+
+## Open
+- `feature/partner-with-us` asks visitors to partner and fund, which this brief ends. Decide what happens to it.
+- After the 2027 outer islands consultations: change that line on About to the past tense and name the islands.
+
+---
+
+**Previous:** Our Work, version 2: Current and Past programmes, area filters, Upcoming cards; Partners page logo wall
 
 ## Status
 - ✅ Completed 2026-12-29 on branch `feature/our-work-programmes`, merged ff to `main` (`3f50f25`) and pushed. `apply-our-work-v2.js --publish` ran against production the same day; live pages checked.
