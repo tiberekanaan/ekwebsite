@@ -10,9 +10,8 @@ import { programmeHasPartner } from '@/lib/programme-partners';
 import { publicProgrammes } from '@/lib/programmes';
 import { withDrafts } from '@/lib/strapi-drafts';
 import { absoluteUrl } from '@/lib/strapi-image';
-// Fallback photo when no image is uploaded to the Partners Page single type —
-// overwrite with a real photo of partners working together and set alt below.
-import fallbackPhoto from '@/assets/images/community/impact-engagement-01.jpg';
+// Shown when no image is uploaded to the Partners Page single type.
+import fallbackPhoto from '@/assets/images/community/partners-cleanup.jpg';
 
 type PartnersPage = {
   documentId: string;
@@ -108,7 +107,7 @@ const projectIds = new Set(
           ) : (
             <Image
               src={fallbackPhoto}
-              alt=""
+              alt="Team members in blue shirts collecting rubbish along a roadside in Kiribati"
               widths={[480, 960]}
               sizes="(min-width: 1024px) 480px, 90vw"
               class="aspect-[4/5] w-full rounded-2xl object-cover shadow-[0_18px_44px_rgba(15,50,58,0.18)] ring-1 ring-ek-700/10"

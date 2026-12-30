@@ -5,10 +5,8 @@ import { fetchChallengeCycle } from '@/lib/challenge';
 import { Image } from 'astro:assets';
 import { marked } from 'marked';
 import { STRAPI_URL } from 'astro:env/server';
-// Placeholder photography — overwrite these files with real photos of the team
-// and communities (same path/filename) and give each a meaningful alt below.
-import photoStory1 from '@/assets/images/community/impact-engagement-01.jpg';
-import photoStory2 from '@/assets/images/community/impact-engagement-02.jpg';
+import photoStory1 from '@/assets/images/community/about-team.jpg';
+import photoStory2 from '@/assets/images/community/about-canoes.jpg';
 
 type BasicPage = {
   documentId: string;
@@ -182,14 +180,14 @@ const arrowRight = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
           <div class="grid grid-cols-2 gap-4 lg:sticky lg:top-28" data-reveal data-reveal-delay="150">
             <Image
               src={photoStory1}
-              alt=""
+              alt="Two Empower Kiribati team members in blue team shirts"
               widths={[400, 800]}
               sizes="(min-width: 1024px) 240px, 45vw"
               class="aspect-[3/4] w-full rounded-2xl object-cover shadow-[0_18px_44px_rgba(15,50,58,0.18)] ring-1 ring-ek-700/10"
             />
             <Image
               src={photoStory2}
-              alt=""
+              alt="A man standing beside outrigger canoes on the shore at sunset"
               widths={[400, 800]}
               sizes="(min-width: 1024px) 240px, 45vw"
               class="mt-10 aspect-[3/4] w-full rounded-2xl object-cover shadow-[0_18px_44px_rgba(15,50,58,0.18)] ring-1 ring-ek-700/10"

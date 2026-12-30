@@ -641,6 +641,8 @@ The Meta Pixel bullet must go live no later than the Pixel. If the Pixel slips, 
 
 ## History
 
+- 2026-12-30 — **Real photos on About and Our Partners** (branch `feature/about-partners-photos`). Team and canoe photos (`about-team.jpg`, `about-canoes.jpg`) on About, clean-up photo (`partners-cleanup.jpg`) on Our Partners, used while Strapi has no image for that page. The user confirmed the people shown are happy to appear. The `impact-engagement-*` placeholders are now unused.
+
 - 2026-12-30 — **Personal phone number removed** (branch `fix/remove-footer-phone`). Gone from the footer, the Organization structured data and the two Strapi seed scripts. The Global `phone` field stays in Strapi, empty and unrendered.
 
 - 2026-12-28 — **Faster first text on slow connections** (branch `fix/font-loading`). Every page preloaded 13 font files (about 300 KB, italics included) ahead of the stylesheet, so first text took 3.1 s on slow 4G. Font preloads removed; Ubuntu removed (only used by unimported components; `--font-heading` now points at the serif). Partner strip logos are lazy and all load once the strip is within 1600px, which avoids the old mid-strip pop-in. Homepage "Featured projects" cards use Strapi's resized photo copies instead of the 1-2 MB originals. Reveal animations start when the HTML is parsed, not after every image has loaded (`astro:page-load` waits for the window load event); the homepage headline no longer fades in.
