@@ -1,6 +1,7 @@
 ---
 // Approved copy: keep the wording and the order. The homepage links to
-// #why-we-exist. No scroll reveals here, so the text never depends on JavaScript.
+// #why-we-exist. The cards are visible by default and only the script below hides
+// them before their fade-in, so the text never depends on JavaScript.
 // The dark panel comes first on purpose: from the problem to the response.
 const PANELS = [
   {
@@ -54,27 +55,29 @@ const BOXES = [
     <div class="mt-9 grid gap-5 lg:grid-cols-2">
       {
         PANELS.map((panel) => (
-          <div class:list={['rounded-[22px] px-6 py-7 lg:p-9', panel.colours]}>
-            <svg
-              class="h-12 w-16"
-              viewBox="0 0 64 48"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              set:html={panel.icon}
-            />
-            <h3 class="mt-3.5 font-serif text-[1.6875rem] font-bold leading-[1.2]">{panel.heading}</h3>
-            <p class="mt-3.5 text-lg leading-relaxed">{panel.body}</p>
+          <div class="card-reveal">
+            <div class:list={['card h-full rounded-[22px] px-6 py-7 lg:p-9', panel.colours]}>
+              <svg
+                class="h-12 w-16"
+                viewBox="0 0 64 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={panel.icon}
+              />
+              <h3 class="mt-3.5 font-serif text-[1.6875rem] font-bold leading-[1.2]">{panel.heading}</h3>
+              <p class="mt-3.5 text-lg leading-relaxed">{panel.body}</p>
+            </div>
           </div>
         ))
       }
     </div>
 
     <p class="mt-9 font-serif text-[25px] font-bold leading-[1.35] text-ek-800 lg:text-[28px]">
-      We believe lasting change will be led by I-Kiribati people. That is why Empower Kiribati exists.
+      We believe lasting change happens when I-Kiribati people lead and others walk alongside them. That is why Empower Kiribati exists.
     </p>
   </div>
 </section>
@@ -90,46 +93,131 @@ const BOXES = [
     <div class="grid gap-5 lg:grid-cols-3">
       {
         BOXES.map((box) => (
-          <div class:list={['rounded-3xl px-7 py-8 text-white', box.colours]}>
-            <svg
-              class="h-[60px] w-[60px]"
-              viewBox="0 0 60 60"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              set:html={box.icon}
-            />
-            <h3 class="mt-4 font-serif text-[1.75rem] font-bold leading-[1.2] text-white">{box.heading}</h3>
-            <p class="mt-4 text-[1.0625rem] leading-relaxed">{box.body}</p>
+          <div class="card-reveal">
+            <div class:list={['card h-full rounded-3xl px-7 py-8 text-white', box.colours]}>
+              <svg
+                class="h-[60px] w-[60px]"
+                viewBox="0 0 60 60"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={box.icon}
+              />
+              <h3 class="mt-4 font-serif text-[1.75rem] font-bold leading-[1.2] text-white">{box.heading}</h3>
+              <p class="mt-4 text-[1.0625rem] leading-relaxed">{box.body}</p>
+            </div>
           </div>
         ))
       }
     </div>
 
-    <div
-      class="mt-5 flex flex-col items-start gap-x-12 gap-y-6 rounded-3xl border-[3px] border-[#0f3f47] bg-white px-7 py-8 md:flex-row md:items-center"
-    >
-      {/* Three rings, in the colours of the three boxes above. */}
-      <svg
-        class="h-[84px] w-[84px] shrink-0"
-        viewBox="0 0 84 84"
-        fill="none"
-        stroke-width="5"
-        aria-hidden="true"
+    <div class="card-reveal is-last mt-5">
+      <div
+        class="card flex flex-col items-start gap-x-12 gap-y-6 rounded-3xl border border-[#cfe0db] bg-white shadow-[0_6px_20px_rgba(15,63,71,0.07)] px-7 py-8 md:flex-row md:items-center"
       >
-        <circle class="stroke-[#0f3f47]" cx="42" cy="28" r="22"></circle>
-        <circle class="stroke-[#23727a]" cx="27" cy="54" r="22"></circle>
-        <circle class="stroke-[#566a12]" cx="57" cy="54" r="22"></circle>
-      </svg>
-      <div>
-        <h3 class="font-serif text-[1.75rem] font-bold leading-[1.2] text-ek-800">Solutions with communities</h3>
-        <p class="mt-2.5 text-[1.0625rem] leading-relaxed text-ek-ink">
-          We work with communities and partners on practical needs, drawing on the leaders, families and skills we help to grow, so that solutions are locally led and last.
-        </p>
+        {/* Three rings, in the colours of the three boxes above. */}
+        <svg
+          class="h-[84px] w-[84px] shrink-0"
+          viewBox="0 0 84 84"
+          fill="none"
+          stroke-width="5"
+          aria-hidden="true"
+        >
+          <circle class="stroke-[#0f3f47]" cx="42" cy="28" r="22"></circle>
+          <circle class="stroke-[#23727a]" cx="27" cy="54" r="22"></circle>
+          <circle class="stroke-[#566a12]" cx="57" cy="54" r="22"></circle>
+        </svg>
+        <div>
+          <h3 class="font-serif text-[1.75rem] font-bold leading-[1.2] text-ek-800">Solutions with communities</h3>
+          <p class="mt-2.5 text-[1.0625rem] leading-relaxed text-ek-ink">
+            We work with communities and partners on practical needs, drawing on the leaders, families and skills we help to grow, so that solutions are locally led and last.
+          </p>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .card-reveal.is-waiting {
+      opacity: 0;
+    }
+
+    .card-reveal.is-shown {
+      animation: card-rise 0.5s ease-out both;
+    }
+
+    .card-reveal:nth-child(2) {
+      animation-delay: 80ms;
+    }
+
+    .card-reveal:nth-child(3) {
+      animation-delay: 160ms;
+    }
+
+    /* The box under the "How we do it" grid is the fourth in its group. */
+    .card-reveal.is-last {
+      animation-delay: 240ms;
+    }
+
+    .card {
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      /* On the wrapper, which does not move, so the lift cannot flicker. */
+      .card-reveal:hover .card {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(15, 63, 71, 0.16);
+      }
+    }
+  }
+
+  @keyframes card-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // The site's data-reveal hides elements until its script runs. These cards must
+  // stay visible if JavaScript fails, so they are hidden here, and only while they
+  // are still below the screen.
+  const seen = new WeakSet<Element>();
+
+  const init = () => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.replace('is-waiting', 'is-shown');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15 },
+    );
+
+    document.querySelectorAll('.card-reveal').forEach((card) => {
+      if (seen.has(card)) return;
+      seen.add(card);
+      if (card.getBoundingClientRect().top < window.innerHeight) return;
+      card.classList.add('is-waiting');
+      observer.observe(card);
+    });
+  };
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

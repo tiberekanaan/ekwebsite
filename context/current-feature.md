@@ -4,13 +4,15 @@
 
 ## Status
 - 🚧 On branch `feature/about-refinements`, waiting for the user to check the preview. Not merged.
-- Source: `about-page-refinements-brief.md` (user, 2026-12-30). All copy is approved: use it verbatim.
+- Source: `about-page-refinements-brief.md`, then `about-page-final-touches-brief.md` (user, 2026-12-30). All copy is approved: use it verbatim.
 
 ## What it is
 - **Why we exist:** the two columns are now panels, "What we face" and "What we can decide" (`WhyWeExist.astro`).
 - **Digital Kiribati section:** all text is `#111111`. The text no longer fades in on scroll.
 - **Mission and vision:** removed.
 - **Our values:** `components/about/OurValues.astro` replaces "How we're different". The copy is in code.
+- **Final touches:** new hero line without the three labels, new belief line, thin pale border on "Solutions with communities", and a closing section headed "Come and be part of it."
+- **Cards:** fade in once and lift on hover. They use their own script, because `data-reveal` hides elements until JavaScript runs.
 - **Strapi is unchanged.** The `basic-page` entry still holds the mission, vision and "How we're different" text, but nothing shows it. Saving that entry changes the live site at once.
 
 ## Open
