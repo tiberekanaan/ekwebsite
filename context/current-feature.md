@@ -3,8 +3,8 @@
 **Feature:** Why we exist: replaces the nine-step challenge sequence on About and Home
 
 ## Status
-- 🚧 On branch `feature/why-we-exist`, waiting for approval on the preview. Not merged.
-- Source: `why-we-exist-implementation-brief.md` (user, 2026-12-30). About copy is approved: use it verbatim. The Home version is for the user to confirm on the preview.
+- ✅ Completed 2026-12-30 on branch `feature/why-we-exist`, merged ff to `main` and pushed.
+- Source: `why-we-exist-implementation-brief.md` (user, 2026-12-30). About and Home copy are approved: use them verbatim.
 
 ## What it is
 - **About:** `components/about/WhyWeExist.astro` holds "Why we exist" (`#why-we-exist`) and "How we do it", under the hero. The page's one closing section is "Kiribati will be changed by I-Kiribati people."
@@ -13,7 +13,7 @@
 - **Strapi is unchanged.** The Homepage `blocks.challenge-cycle` entry still holds the old text, but nothing shows it.
 
 ## Open
-- After approval: decide whether to remove the unused Challenge entry in Strapi.
+- Decide whether to remove the unused Challenge entry in Strapi.
 
 ---
 
