@@ -1,6 +1,22 @@
 ---
 // Approved copy: keep the wording and the order. The homepage links to
 // #why-we-exist. No scroll reveals here, so the text never depends on JavaScript.
+// The dark panel comes first on purpose: from the problem to the response.
+const PANELS = [
+  {
+    heading: 'What we face',
+    body: 'Kiribati faces challenges that few other countries share. Our islands are small and far apart, and we rely on imported food and fuel, so a crisis on the other side of the world soon reaches our homes. At the same time, the sea is rising, and salt is getting into the groundwater that families depend on for drinking and growing food.',
+    colours: 'bg-[#06262a] text-white [&_h3]:text-[#8fd3d0] [&_svg]:text-[#8fd3d0]',
+    icon: '<path d="M4 12c8-8 14-8 21 0s13 8 20 0c6-7 11-8 15-4"/><path d="M4 26c8-8 14-8 21 0s13 8 20 0c6-7 11-8 15-4"/><path d="M4 40c8-8 14-8 21 0s13 8 20 0c6-7 11-8 15-4"/>',
+  },
+  {
+    heading: 'What we can decide',
+    body: 'We cannot control many of these changes, but we can decide how ready we are to meet them. Families, churches, youth groups and community organisations already hold our communities together, mostly as volunteers, yet few have had the chance to build the skills and systems this now asks of them.',
+    colours: 'bg-[#eef5cf] text-[#1b3238] [&_h3]:text-[#0f3f47] [&_svg]:text-[#566a12]',
+    icon: '<circle cx="32" cy="11" r="7"/><path d="M18 44c0-14 6-19 14-19s14 5 14 19"/><circle cx="11" cy="18" r="5"/><path d="M3 40c0-8 3-11 8-11"/><circle cx="53" cy="18" r="5"/><path d="M61 40c0-8-3-11-8-11"/>',
+  },
+];
+
 const BOXES = [
   {
     heading: 'Leaders who serve',
@@ -35,13 +51,26 @@ const BOXES = [
       class="block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500"
       aria-hidden="true"></span>
 
-    <div class="mt-9 grid gap-x-16 gap-y-5 text-lg leading-relaxed text-ek-ink lg:grid-cols-2">
-      <p>
-        Kiribati faces challenges that few other countries share. Our islands are small and far apart, and we rely on imported food and fuel, so a crisis on the other side of the world soon reaches our homes. At the same time, the sea is rising, and salt is getting into the groundwater that families depend on for drinking and growing food.
-      </p>
-      <p>
-        We cannot control many of these changes, but we can decide how ready we are to meet them. Families, churches, youth groups and community organisations already hold our communities together, mostly as volunteers, yet few have had the chance to build the skills and systems this now asks of them.
-      </p>
+    <div class="mt-9 grid gap-5 lg:grid-cols-2">
+      {
+        PANELS.map((panel) => (
+          <div class:list={['rounded-[22px] px-6 py-7 lg:p-9', panel.colours]}>
+            <svg
+              class="h-12 w-16"
+              viewBox="0 0 64 48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              set:html={panel.icon}
+            />
+            <h3 class="mt-3.5 font-serif text-[1.6875rem] font-bold leading-[1.2]">{panel.heading}</h3>
+            <p class="mt-3.5 text-lg leading-relaxed">{panel.body}</p>
+          </div>
+        ))
+      }
     </div>
 
     <p class="mt-9 font-serif text-[25px] font-bold leading-[1.35] text-ek-800 lg:text-[28px]">

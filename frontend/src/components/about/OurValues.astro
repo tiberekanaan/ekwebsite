@@ -1,0 +1,53 @@
+---
+// Approved copy: keep the wording and the order. No scroll reveals here, so the
+// text never depends on JavaScript.
+const VALUES = [
+  {
+    name: 'Authenticity',
+    body: 'We are true to who we are and we keep our word. Our culture and character show in everything we do.',
+  },
+  {
+    name: 'Collaboration',
+    body: 'We work side by side with communities, churches, schools and partners, because the best answers are found together.',
+  },
+  {
+    name: 'Empowerment',
+    body: 'We believe in our people. We help them grow their skills, find their voice and lead.',
+  },
+  {
+    name: 'Innovation',
+    body: 'We bring new ideas and traditional knowledge together to solve problems in ways that fit island life.',
+  },
+];
+---
+
+<section class="bg-[#eaf5f0] py-20">
+  <div class="mx-auto grid w-full max-w-6xl gap-x-[72px] gap-y-5 px-7 text-[#1b3238] lg:grid-cols-[300px_minmax(0,1fr)]">
+    <div>
+      <h2
+        class="mb-4 bg-gradient-to-r from-ek-800 to-ek-500 bg-clip-text pb-1 font-serif text-4xl font-bold leading-[1.15] text-transparent sm:text-[2.875rem]"
+      >
+        Our values
+      </h2>
+      <span
+        class="mb-4 block h-1 w-16 rounded-full bg-gradient-to-r from-ek-lime to-ek-500"
+        aria-hidden="true"></span>
+      <p class="text-[1.1875rem] leading-normal lg:text-[1.3125rem]">
+        How we carry out our work matters as much as what we do.
+      </p>
+    </div>
+
+    <ul class="divide-y divide-[#a9c9c4] lg:-mt-4">
+      {
+        VALUES.map((value) => (
+          <li class="grid items-baseline gap-x-8 gap-y-1.5 py-6 md:grid-cols-[230px_minmax(0,1fr)] md:py-7">
+            <h3 class="font-serif text-[1.6875rem] font-bold leading-[1.2] text-[#17616a] md:text-[1.875rem]">
+              {value.name}
+            </h3>
+            <p class="text-lg leading-[1.55]">{value.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,6 +1,24 @@
 # Current Feature
 
-**Feature:** Why we exist: replaces the nine-step challenge sequence on About and Home
+**Feature:** About page refinements: two panels, black Digital Kiribati text, "Our values"
+
+## Status
+- 🚧 On branch `feature/about-refinements`, waiting for the user to check the preview. Not merged.
+- Source: `about-page-refinements-brief.md` (user, 2026-12-30). All copy is approved: use it verbatim.
+
+## What it is
+- **Why we exist:** the two columns are now panels, "What we face" and "What we can decide" (`WhyWeExist.astro`).
+- **Digital Kiribati section:** all text is `#111111`. The text no longer fades in on scroll.
+- **Mission and vision:** removed.
+- **Our values:** `components/about/OurValues.astro` replaces "How we're different". The copy is in code.
+- **Strapi is unchanged.** The `basic-page` entry still holds the mission, vision and "How we're different" text, but nothing shows it. Saving that entry changes the live site at once.
+
+## Open
+- After the merge: decide whether to remove the unused text from the Strapi entry.
+
+---
+
+**Previous:** Why we exist: replaces the nine-step challenge sequence on About and Home
 
 ## Status
 - ✅ Completed 2026-12-30 on branch `feature/why-we-exist`, merged ff to `main` and pushed.
