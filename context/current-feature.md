@@ -3,19 +3,16 @@
 **Feature:** Drafts for the About entry, so that saving it rebuilds the site
 
 ## Status
-- 🚧 On branch `fix/about-drafts`, waiting for approval. Not merged.
+- ✅ Completed 2026-12-30 on branch `fix/about-drafts`, merged ff to `main` (`1d87aeb`) and pushed. After the Strapi Cloud redeploy the published text was unchanged; publishing About started a Vercel rebuild within 8 seconds.
 
 ## What it is
 - **Problem:** the Strapi webhook rebuilds the site on `entry.publish`, `entry.unpublish` and `entry.delete`. The About entry (`basic-page`) had drafts off, so a save sent only `entry.update` and the live page kept the old text.
 - **Fix:** `draftAndPublish` is on for `basic-page`. Strapi keeps the published version and copies it as a draft when it restarts.
 - **From then on:** editors press Publish on About, like the other pages. Saving a draft no longer changes the live content.
 
-## After the merge
-- When Strapi Cloud has redeployed, check that `/api/basic-page` still returns the published text.
-- Publish About once and check that a Vercel rebuild starts.
-
 ## Open
-- `activity` and `tag` also have drafts off, so changes to them wait for the next rebuild.
+- `activity` and `tag` also have drafts off, so changes to them wait for the next rebuild. Until then, publish any other entry afterwards.
+- Do not unpublish About: the page would lose the Digital Kiribati story.
 
 ---
 
@@ -32,7 +29,7 @@
 - **Our values:** `components/about/OurValues.astro` replaces "How we're different". The copy is in code.
 - **Final touches:** new hero line without the three labels, new belief line, thin pale border on "Solutions with communities", and a closing section headed "Come and be part of it."
 - **Cards:** fade in once and lift on hover. They use their own script, because `data-reveal` hides elements until JavaScript runs.
-- **Strapi:** the old mission, vision and "How we're different" text was removed from the `basic-page` entry on 2026-12-30, after the merge. It now holds only the title and the Digital Kiribati story. The old entry is in `backend/backups/about-trim-*.json` (not in Git). Saving that entry changes the live site at once.
+- **Strapi:** the old mission, vision and "How we're different" text was removed from the `basic-page` entry on 2026-12-30, after the merge. It now holds only the title and the Digital Kiribati story. The old entry is in `backend/backups/about-trim-*.json` (not in Git). (Since the drafts fix above, only Publish changes the live site.)
 
 ## Open
 - **To do (user):** delete the Strapi API token and remove it from `backend/.env`.
