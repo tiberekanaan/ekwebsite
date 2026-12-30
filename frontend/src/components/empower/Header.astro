@@ -194,7 +194,7 @@ const isActive = (href: string) => {
         class:list={[
           'hidden rounded-full text-sm font-semibold text-ek-900 shadow-sm transition-all duration-200 hover:-translate-y-0.5 sm:inline-flex',
           floating
-            ? 'bg-ek-lime px-4 py-2 font-condensed text-[0.85rem] font-semibold uppercase tracking-[0.06em] hover:bg-ek-lime-bright'
+            ? 'bg-ek-lime px-4 py-2 font-condensed text-[0.85rem] font-semibold uppercase tracking-[0.06em] hover:bg-ek-lime-bright focus-visible:outline-ek-lime-bright group-data-[scrolled]:focus-visible:outline-ek-900'
             : 'bg-lime-300 px-5 py-2.5 text-slate-900 hover:bg-lime-400',
         ]}
       >
@@ -259,7 +259,7 @@ const isActive = (href: string) => {
         class:list={[
           'mt-2 inline-flex w-full items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold sm:hidden',
           floating
-            ? 'bg-ek-lime text-ek-900 hover:bg-ek-lime-bright'
+            ? 'bg-ek-lime text-ek-900 hover:bg-ek-lime-bright focus-visible:outline-ek-lime-bright'
             : 'bg-lime-300 text-slate-900 hover:bg-lime-400',
         ]}
       >
