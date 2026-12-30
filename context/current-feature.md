@@ -13,10 +13,11 @@
 - **Our values:** `components/about/OurValues.astro` replaces "How we're different". The copy is in code.
 - **Final touches:** new hero line without the three labels, new belief line, thin pale border on "Solutions with communities", and a closing section headed "Come and be part of it."
 - **Cards:** fade in once and lift on hover. They use their own script, because `data-reveal` hides elements until JavaScript runs.
-- **Strapi is unchanged.** The `basic-page` entry still holds the mission, vision and "How we're different" text, but nothing shows it. Saving that entry changes the live site at once.
+- **Strapi:** the old mission, vision and "How we're different" text was removed from the `basic-page` entry on 2026-12-30, after the merge. It now holds only the title and the Digital Kiribati story. The old entry is in `backend/backups/about-trim-*.json` (not in Git). Saving that entry changes the live site at once.
 
 ## Open
-- Decide whether to remove the unused text from the Strapi entry.
+- The save in Strapi at 20:58 UTC on 2026-12-30 had not started a Vercel rebuild two minutes later. Check that the next publish does; if not, look at the webhook in the Strapi admin.
+- **To do (user):** delete the Strapi API token and remove it from `backend/.env`.
 
 ---
 
